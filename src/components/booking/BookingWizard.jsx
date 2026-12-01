@@ -18,6 +18,7 @@ import { StepSelection } from "./wizard/StepSelection";
 import { StepInformation } from "./wizard/StepInformation";
 import { StepPayment } from "./wizard/StepPayment";
 import { BookingSuccess } from "./wizard/BookingSuccess";
+import Image from "next/image";
 
 // --- Validation Schemas ---
 const step1Schema = yup.object({
@@ -201,7 +202,7 @@ export function BookingWizard() {
       <div className="w-full lg:w-80 shrink-0 lg:sticky lg:top-32 order-1 lg:order-2">
         <div className="bg-white rounded-[40px] shadow-2xl border border-gray-50 overflow-hidden">
           <div className="relative h-48">
-            <img src={selectedRoom?.img} className="w-full h-full object-cover" alt={selectedRoom?.title} />
+            {selectedRoom?.img && <Image src={selectedRoom.img} alt={selectedRoom.title || "Selected room"} fill sizes="(max-width: 1024px) 100vw, 320px" className="object-cover" />}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
               <h3 className="text-white font-black text-xl leading-tight">{selectedRoom?.title}</h3>

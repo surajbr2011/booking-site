@@ -69,6 +69,7 @@ export default function RoomDetailPage({ params }) {
           alt={room.title}
           fill
           priority
+          sizes="100vw"
           className="object-cover scale-[1.02]"
         />
         {/* Dark gradient overlay */}

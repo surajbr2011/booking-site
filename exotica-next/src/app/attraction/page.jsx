@@ -102,6 +102,8 @@ export default function AttractionPage() {
                 <img 
                   src={attraction.img} 
                   alt={attraction.name} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
                 />
                 <div className="absolute top-6 left-6 flex flex-wrap gap-2">

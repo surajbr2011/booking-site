@@ -507,7 +507,7 @@ export function BookingWizard() {
                       >
                         <div className="flex gap-4">
                           <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 shadow-sm">
-                            <img src={room.images?.[0] || "/images/resort/deluxe-room-2.webp"} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt={room.roomName} />
+                            <img src={room.images?.[0] || "/images/resort/deluxe-room-2.webp"} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt={room.roomName} />
                           </div>
                           <div className="flex flex-col justify-center">
                             <h4 className="font-bold text-gray-800 text-[15px]">{room.roomName}</h4>

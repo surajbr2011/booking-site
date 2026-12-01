@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Instagram, Twitter, Facebook, Youtube, Chrome } from "lucide-react";
+import Image from "next/image";
 
 export function Footer() {
   const pathname = usePathname();
@@ -103,8 +104,8 @@ export function Footer() {
               "/images/resort/pool-cottages-hero.webp",
               "/images/resort/decor-sailboat.webp"
             ].map((imgUrl, i) => (
-              <div key={i} className="w-[60px] h-[60px] md:w-[68px] md:h-[68px] rounded-full overflow-hidden shadow-sm">
-                <img src={imgUrl} alt="Instagram post" className="w-full h-full object-cover" />
+              <div key={i} className="relative w-[60px] h-[60px] md:w-[68px] md:h-[68px] rounded-full overflow-hidden shadow-sm">
+                <Image src={imgUrl} alt="Resort photo" fill sizes="68px" className="object-cover" />
               </div>
             ))}
           </div>

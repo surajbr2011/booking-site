@@ -112,12 +112,14 @@ export default function GalleryPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.35, delay: idx * 0.04 }}
-                className="relative group rounded-[2.5rem] overflow-hidden shadow-lg cursor-pointer aspect-[4/3] bg-white border border-gray-100"
+                className="relative group rounded-[1.75rem] md:rounded-[2.5rem] overflow-hidden shadow-lg cursor-pointer aspect-[4/3] bg-white border border-gray-100"
                 onClick={() => openLightbox(idx)}
               >
                 <img
                   src={img.src}
                   alt={img.title}
+                  loading={idx < 3 ? "eager" : "lazy"}
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 {/* Hover Overlay */}
@@ -187,7 +189,8 @@ export default function GalleryPage() {
               <img
                 src={filtered[lightboxIndex]?.src}
                 alt={filtered[lightboxIndex]?.title}
-                className="max-h-[72vh] w-auto rounded-2xl object-contain shadow-2xl"
+                decoding="async"
+                className="max-h-[72vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
               />
               <div className="text-center">
                 <p className="text-white font-bold text-lg">{filtered[lightboxIndex]?.title}</p>
