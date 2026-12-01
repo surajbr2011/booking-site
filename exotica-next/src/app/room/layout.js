@@ -5,7 +5,7 @@ export const metadata = {
   openGraph: {
     title: "Our Rooms & Cottages — The Exotica Agonda",
     description: "Choose from our collection of comfortable cottages and rooms at The Exotica Agonda, 1 minute from Agonda Beach, Goa.",
-    images: [{ url: "https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80&w=1200" }],
+    images: [{ url: "https://exoticaagonda.com/images/resort/deluxe-room-1.jpg" }],
   },
 };
 

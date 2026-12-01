@@ -29,12 +29,13 @@ export default function RoomDetailPage({ params }) {
           type: r.roomType || 'Default',
           category: r.category || 'Luxury',
           price: Number(r.basePrice),
-          img: r.images?.[0] || 'https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80',
+          img: r.images?.[0] || '/images/resort/deluxe-room-2.webp',
           desc: r.description,
           images: r.images?.length > 1 ? r.images : [
-            r.images?.[0] || 'https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80',
-            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80"
+            r.images?.[0] || '/images/resort/deluxe-room-2.webp',
+            "/images/resort/cottage-room-2.webp",
+            "/images/resort/bathroom-vanity-1.webp",
+            "/images/resort/cottage-verandah-1.webp"
           ]
         });
       })

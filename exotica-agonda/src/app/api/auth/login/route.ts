@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { encode } from 'next-auth/jwt';
 import db from '@/lib/mongodb';
 import { withErrorHandler } from '@/lib/api-error';
+import { loginRateLimit, getClientIP } from '@/lib/rate-limit';
 
 /**
  * POST /api/auth/login
@@ -10,10 +11,15 @@ import { withErrorHandler } from '@/lib/api-error';
  * JWT session cookie so the middleware (proxy.ts) recognises the session.
  */
 export const POST = withErrorHandler(async (request: Request) => {
+    const rl = loginRateLimit(`admin-login:${getClientIP(request)}`);
+    if (!rl.success) {
+        return NextResponse.json({ error: 'Too many login attempts. Please try again in a few minutes.' }, { status: 429 });
+    }
+
     const body = await request.json();
     const { email, password } = body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
         return NextResponse.json({ error: 'Email and password are required' }, { status: 400 });
     }
 

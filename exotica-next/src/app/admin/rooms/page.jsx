@@ -31,7 +31,7 @@ function normalizeRoom(r) {
     type: r.roomType || r.type,
     category: r.category,
     price: Number(r.basePrice || r.price),
-    img: r.images?.[0] || r.img || 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80',
+    img: r.images?.[0] || r.img || '/images/resort/cottage-room-1.webp',
     status: r.isActive === false ? 'Inactive' : (r.status || 'Available'),
     maxOccupancy: r.maxOccupancy || 2,
     description: r.description || r.desc || '',

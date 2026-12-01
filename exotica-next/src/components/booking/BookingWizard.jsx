@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { useGuestAuth } from "@/lib/guest-auth-context";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { motion, AnimatePresence } from "framer-motion";
@@ -63,7 +64,7 @@ export function BookingWizard() {
   const urlCheckOut = searchParams.get("checkOut");
   const urlRoomId = searchParams.get("roomId");
 
-  const { register, handleSubmit, watch, trigger, setValue, formState: { errors } } = useForm({
+  const { register, handleSubmit, watch, trigger, setValue, getValues, formState: { errors } } = useForm({
     resolver: yupResolver(step === 1 ? step1Schema : step === 2 ? step2Schema : allStepsSchema),
     defaultValues: {
       checkIn: urlCheckIn || "",
@@ -76,6 +77,20 @@ export function BookingWizard() {
       phone: "",
     }
   });
+
+  // Pre-fill contact details for a signed-in guest (only empty fields)
+  const { guest } = useGuestAuth();
+  useEffect(() => {
+    if (!guest) return;
+    const [first, ...rest] = (guest.fullName || "").trim().split(/\s+/);
+    const fill = (field, value) => {
+      if (value && !getValues(field)) setValue(field, value);
+    };
+    fill("firstName", first);
+    fill("lastName", rest.join(" "));
+    fill("email", guest.email);
+    fill("phone", guest.phone);
+  }, [guest, setValue, getValues]);
 
   // Sync from URL if params change
   useEffect(() => {
@@ -492,7 +507,7 @@ export function BookingWizard() {
                       >
                         <div className="flex gap-4">
                           <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 shadow-sm">
-                            <img src={room.images?.[0] || "https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80"} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt={room.roomName} />
+                            <img src={room.images?.[0] || "/images/resort/deluxe-room-2.webp"} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt={room.roomName} />
                           </div>
                           <div className="flex flex-col justify-center">
                             <h4 className="font-bold text-gray-800 text-[15px]">{room.roomName}</h4>
@@ -663,7 +678,7 @@ export function BookingWizard() {
       <div className="w-full lg:w-80 shrink-0 sticky top-32 order-1 lg:order-2">
         <div className="bg-white rounded-[40px] shadow-2xl border border-gray-50 overflow-hidden">
           <div className="relative h-48">
-            <img src={selectedRoom?.images?.[0] || "https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80"} className="w-full h-full object-cover" alt={selectedRoom?.roomName} />
+            <img src={selectedRoom?.images?.[0] || "/images/resort/deluxe-room-2.webp"} className="w-full h-full object-cover" alt={selectedRoom?.roomName} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
               <h3 className="text-white font-black text-xl leading-tight">{selectedRoom?.roomName}</h3>

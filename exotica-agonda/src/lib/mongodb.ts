@@ -1,41 +1,48 @@
 import { MongoClient, ObjectId } from 'mongodb';
 
-const uri = process.env.DATABASE_URL || "mongodb+srv://surajbr2011_db_user:Suraj%40123@cluster0.6pc7yzv.mongodb.net/exotica_agonda?retryWrites=true&w=majority&appName=Cluster0&connectTimeoutMS=30000&serverSelectionTimeoutMS=30000";
+let clientPromise: Promise<MongoClient> | undefined;
 
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
+/**
+ * Connects lazily using DATABASE_URL from the environment (.env file).
+ * There is deliberately no hardcoded fallback: credentials must never live in the code.
+ */
+function getClientPromise(): Promise<MongoClient> {
+    if (clientPromise) return clientPromise;
 
-if (process.env.NODE_ENV === 'development') {
-    // In development mode, use a global variable so that the value
-    // is preserved across module reloads caused by HMR (Hot Module Replacement).
-    let globalWithMongo = global as typeof globalThis & {
-        _mongoClientPromise?: Promise<MongoClient>;
-    };
-
-    if (!globalWithMongo._mongoClientPromise) {
-        client = new MongoClient(uri);
-        globalWithMongo._mongoClientPromise = client.connect();
+    const uri = process.env.DATABASE_URL;
+    if (!uri) {
+        throw new Error('DATABASE_URL is not set. Add it to the .env file (see .env.example).');
     }
-    clientPromise = globalWithMongo._mongoClientPromise;
-} else {
-    // In production mode, it's best to not use a global variable.
-    client = new MongoClient(uri);
-    clientPromise = client.connect();
+
+    if (process.env.NODE_ENV === 'development') {
+        // In development, keep the connection on a global so it survives
+        // module reloads caused by HMR (Hot Module Replacement).
+        const globalWithMongo = global as typeof globalThis & {
+            _mongoClientPromise?: Promise<MongoClient>;
+        };
+        if (!globalWithMongo._mongoClientPromise) {
+            globalWithMongo._mongoClientPromise = new MongoClient(uri).connect();
+        }
+        clientPromise = globalWithMongo._mongoClientPromise;
+    } else {
+        clientPromise = new MongoClient(uri).connect();
+    }
+    return clientPromise;
 }
 
 export async function getDb() {
-    const client = await clientPromise;
+    const client = await getClientPromise();
     return client.db();
 }
 
-export { clientPromise, ObjectId };
+export { getClientPromise, ObjectId };
 
 // Prisma-like Wrapper for MongoDB
 class CollectionWrapper {
     constructor(private name: string) {}
 
     private async getCol() {
-        const client = await clientPromise;
+        const client = await getClientPromise();
         return client.db().collection(this.name);
     }
 

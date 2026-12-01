@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Hotel",
     "name": "The Exotica Agonda",
-    "image": "https://exoticaagonda.com/hero-bg.jpg",
+    "image": "https://exoticaagonda.com/images/resort/pool-cottages-hero.jpg",
     "description": "Experience the ultimate beach luxury at Exotica Agonda. Exclusive cottages and fine dining near Agonda Beach, Goa.",
     "address": {
       "@type": "PostalAddress",

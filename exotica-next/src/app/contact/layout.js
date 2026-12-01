@@ -5,7 +5,7 @@ export const metadata = {
   openGraph: {
     title: "Contact Us — The Exotica Agonda",
     description: "Have questions about your stay in Agonda, Goa? Contact our friendly team at The Exotica Agonda.",
-    images: [{ url: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&q=80&w=1200" }],
+    images: [{ url: "https://exoticaagonda.com/images/resort/cottage-verandah-2.jpg" }],
   },
 };
 

@@ -96,12 +96,12 @@ export function Footer() {
           <h4 className="text-xl font-bold text-[#2a303c] mb-2">On Instagram</h4>
           <div className="grid grid-cols-3 gap-3 mt-1">
             {[
-              "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80",
-              "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&q=80",
-              "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&q=80",
-              "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80",
-              "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80",
-              "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80"
+              "/images/resort/pool-closeup-1.webp",
+              "/images/resort/cottage-room-1.webp",
+              "/images/resort/cottage-verandah-swing.webp",
+              "/images/resort/deluxe-room-2.webp",
+              "/images/resort/pool-cottages-hero.webp",
+              "/images/resort/decor-sailboat.webp"
             ].map((imgUrl, i) => (
               <div key={i} className="w-[60px] h-[60px] md:w-[68px] md:h-[68px] rounded-full overflow-hidden shadow-sm">
                 <img src={imgUrl} alt="Instagram post" className="w-full h-full object-cover" />
