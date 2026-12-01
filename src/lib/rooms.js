@@ -5,7 +5,7 @@ export const rooms = [
     type: 'Chill', 
     category: 'Premium', 
     price: 4500, 
-    img: '/assets/Garden AC Cottage 01.png',
+    img: '/images/resort/cottage-room-1.webp',
     desc: 'The Exotica Agonda\'s Garden AC Cottage room is a sanctuary of serenity.'
   },
   { 
@@ -14,7 +14,7 @@ export const rooms = [
     type: 'Relax', 
     category: 'Luxury', 
     price: 5200, 
-    img: '/assets/Garden AC Cottage 02.png',
+    img: '/images/resort/deluxe-room-1.webp',
     desc: 'Thoughtfully designed with a fusion of contemporary elegance and rustic charm.'
   },
   { 
@@ -23,7 +23,7 @@ export const rooms = [
     type: 'Chill', 
     category: 'Premium', 
     price: 4500, 
-    img: '/assets/Garden AC Cottage 03.png',
+    img: '/images/resort/cottage-room-2.webp',
     desc: 'Wake up to the sounds of nature in our premium garden-facing cottages.'
   },
   { 
@@ -32,7 +32,7 @@ export const rooms = [
     type: 'Relax', 
     category: 'Premium', 
     price: 5200, 
-    img: '/assets/Garden AC Cottage 04.png',
+    img: '/images/resort/deluxe-room-2.webp',
     desc: 'Experience pure relaxation in our spacious and well-appointed guest rooms.'
   },
   { 
@@ -41,7 +41,7 @@ export const rooms = [
     type: 'Chill', 
     category: 'Luxury', 
     price: 4500, 
-    img: '/assets/Garden AC Cottage 05.png',
+    img: '/images/resort/cottage-room-3.webp',
     desc: 'A perfect blend of comfort and style with stunning garden views.'
   },
   { 
@@ -50,7 +50,7 @@ export const rooms = [
     type: 'Relax', 
     category: 'Premium', 
     price: 5200, 
-    img: '/assets/Garden AC Cottage 06.png',
+    img: '/images/resort/cottage-room-4.webp',
     desc: 'Modern luxury meets natural splendor in our premium cottages.'
   },
   { 
@@ -59,7 +59,7 @@ export const rooms = [
     type: 'Chill', 
     category: 'Premium', 
     price: 4500, 
-    img: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&q=80',
+    img: '/images/resort/cottage-room-5.webp',
     desc: 'A serene escape with lush garden views and modern comforts.'
   },
   { 
@@ -68,7 +68,7 @@ export const rooms = [
     type: 'Relax', 
     category: 'Luxury', 
     price: 5200, 
-    img: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&q=80',
+    img: '/images/resort/cottage-room-mirror.webp',
     desc: 'Indulge in luxury with our perfectly appointed cottage rooms.'
   },
   { 
@@ -77,7 +77,7 @@ export const rooms = [
     type: 'Chill', 
     category: 'Premium', 
     price: 4500, 
-    img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80',
+    img: '/images/resort/cottage-room-2.webp',
     desc: 'Surrounded by tropical greenery, this cottage offers total tranquility.'
   },
   { 
@@ -86,7 +86,7 @@ export const rooms = [
     type: 'Relax', 
     category: 'Premium', 
     price: 5200, 
-    img: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80',
+    img: '/images/resort/deluxe-room-1.webp',
     desc: 'A stylish retreat with elegant interiors and garden-facing balcony.'
   },
   { 
@@ -95,7 +95,7 @@ export const rooms = [
     type: 'Chill', 
     category: 'Luxury', 
     price: 4500, 
-    img: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80',
+    img: '/images/resort/cottage-room-3.webp',
     desc: 'Step into a world of calm with our nature-inspired luxury cottage.'
   },
   { 
@@ -104,7 +104,7 @@ export const rooms = [
     type: 'Relax', 
     category: 'Premium', 
     price: 5200, 
-    img: 'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&q=80',
+    img: '/images/resort/deluxe-room-2.webp',
     desc: 'Our finest cottage offering the ultimate in comfort and style.'
   },
 ];

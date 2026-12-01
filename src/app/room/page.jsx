@@ -43,7 +43,7 @@ export default function RoomPage() {
     <main className="bg-[#f8fafc] min-h-screen">
       <Hero 
         title="Rooms" 
-        backgroundImage="https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80"
+        backgroundImage="/images/resort/deluxe-room-1.webp"
       />
 
       <section className="py-12 px-4 max-w-7xl mx-auto">

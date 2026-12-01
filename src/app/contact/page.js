@@ -10,14 +10,14 @@ export default function ContactPage() {
     <>
       <Hero 
         title="Contact Us" 
-        backgroundImage="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&q=80&w=2000"
+        backgroundImage="/images/resort/cottage-verandah-2.webp"
         showBookingWidget={false}
       />
 
       <section className="relative flex items-center justify-center px-4 py-24 min-h-[700px]">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&q=80&w=2000" 
+            src="/images/resort/pool-garden-3.webp" 
             alt="Contact Us Background"
             fill
             className="object-cover"

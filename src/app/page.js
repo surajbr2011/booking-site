@@ -89,7 +89,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="rounded-[40px] overflow-hidden shadow-lg border-4 border-[#1e81b0] w-[90%] mx-auto lg:w-full relative drop-shadow-sm aspect-[4/3]">
             <Image 
-              src="/assets/about image.png" 
+              src="/images/resort/pool-cottages-hero.webp" 
               alt="The Exotica Agonda Resort View" 
               fill
               sizes="(max-width: 1024px) 90vw, 50vw"
@@ -123,7 +123,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row gap-10 md:gap-14 items-center">
             <div className="w-full md:w-[55%] rounded-[40px] overflow-hidden shadow-lg aspect-[1.4/1] relative flex-shrink-0">
               <Image 
-                src="/assets/Garden AC Cottage 02.png" 
+                src="/images/resort/cottage-room-1.webp" 
                 alt="Garden AC Cottage Interior" 
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -166,8 +166,8 @@ export default function Home() {
             </div>
             <div className="w-full md:w-[55%] rounded-[40px] overflow-hidden shadow-lg aspect-[1.4/1] relative flex-shrink-0">
               <Image 
-                src="/assets/Agonda Beach.png" 
-                alt="Agonda Beach View from Resort" 
+                src="/images/resort/pool-garden-2.webp" 
+                alt="Pool and garden cottages at The Exotica Agonda" 
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover" 
