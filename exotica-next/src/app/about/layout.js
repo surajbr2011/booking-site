@@ -5,7 +5,7 @@ export const metadata = {
   openGraph: {
     title: "About Us — The Exotica Agonda",
     description: "Discover the story behind The Exotica Agonda, a premier boutique resort 1 minute from Agonda Beach, South Goa.",
-    images: [{ url: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=1200" }],
+    images: [{ url: "https://exoticaagonda.com/images/resort/pool-cottages-hero.jpg" }],
   },
 };
 

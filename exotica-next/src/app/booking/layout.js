@@ -5,7 +5,7 @@ export const metadata = {
   openGraph: {
     title: "Book Your Stay — The Exotica Agonda",
     description: "Reserve your coastal retreat at The Exotica Agonda. Pick your room and travel dates today.",
-    images: [{ url: "https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80&w=1200" }],
+    images: [{ url: "https://exoticaagonda.com/images/resort/deluxe-room-1.jpg" }],
   },
   robots: {
     index: false, // Don't index the booking page specifically

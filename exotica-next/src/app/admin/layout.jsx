@@ -7,7 +7,7 @@ import { AdminLayout } from "@/components/admin/AdminLayout";
 
 export default function RootAdminLayout({ children }) {
   const pathname = usePathname();
-  const isLoginPage = pathname === "/admin/login";
+  const isLoginPage = pathname === "/admin/login" || pathname === "/admin/forgot-password";
 
   return (
     <AuthProvider>

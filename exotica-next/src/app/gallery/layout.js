@@ -5,7 +5,7 @@ export const metadata = {
   openGraph: {
     title: "Photo Gallery — The Exotica Agonda",
     description: "Explore our gallery of luxurious rooms, scenic beach views, and tropical gardens at The Exotica Agonda, Goa.",
-    images: [{ url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=1200" }],
+    images: [{ url: "https://exoticaagonda.com/images/resort/pool-closeup-1.jpg" }],
   },
 };
 

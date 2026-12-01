@@ -6,6 +6,8 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api/*
+Disallow: /account
+Disallow: /login
 
 # Sitemap
 Sitemap: https://exoticaagonda.com/sitemap.xml

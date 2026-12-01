@@ -8,21 +8,27 @@ import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import { api } from "@/lib/apiClient";
 
 const fallbackGalleryImages = [
-  { id: 1,  src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80",  title: "Resort Exterior",   category: "Exterior" },
-  { id: 2,  src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80",  title: "Lush Greenery",     category: "Nature"   },
-  { id: 3,  src: "https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80",  title: "Garden Cottage",    category: "Rooms"    },
-  { id: 4,  src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80",  title: "Outdoor Seating",   category: "Exterior" },
-  { id: 5,  src: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&q=80",  title: "Deluxe Room",       category: "Rooms"    },
-  { id: 6,  src: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80",  title: "Premium Suite",     category: "Rooms"    },
-  { id: 7,  src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80",  title: "Agonda Beach",      category: "Beach"    },
-  { id: 8,  src: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&q=80",  title: "Beach Sunset",      category: "Beach"    },
-  { id: 9,  src: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&q=80",  title: "Tropical View",     category: "Nature"   },
-  { id: 10, src: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80",  title: "Garden View",       category: "Exterior" },
-  { id: 11, src: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&q=80",  title: "Ocean Terrace",     category: "Beach"    },
-  { id: 12, src: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&q=80",  title: "Forest Walk",       category: "Nature"   },
+  { id: 1, src: "/images/resort/pool-cottages-hero.webp", title: "Pool & Garden Cottages", category: "Pool" },
+  { id: 2, src: "/images/resort/pool-garden-1.webp", title: "Poolside Garden", category: "Pool" },
+  { id: 3, src: "/images/resort/pool-closeup-1.webp", title: "Swimming Pool", category: "Pool" },
+  { id: 4, src: "/images/resort/pool-closeup-2.webp", title: "Pool & Jacuzzi", category: "Pool" },
+  { id: 5, src: "/images/resort/pool-garden-2.webp", title: "Raised Pool Deck", category: "Pool" },
+  { id: 6, src: "/images/resort/deluxe-room-1.webp", title: "Deluxe Room", category: "Rooms" },
+  { id: 7, src: "/images/resort/deluxe-room-2.webp", title: "Four-Poster Bed", category: "Rooms" },
+  { id: 8, src: "/images/resort/cottage-room-1.webp", title: "Garden Cottage", category: "Rooms" },
+  { id: 9, src: "/images/resort/cottage-room-2.webp", title: "Cottage Bedroom", category: "Rooms" },
+  { id: 10, src: "/images/resort/cottage-room-3.webp", title: "Cottage Room", category: "Rooms" },
+  { id: 11, src: "/images/resort/cottage-room-4.webp", title: "Work Desk & Tea Station", category: "Interior" },
+  { id: 12, src: "/images/resort/cottage-room-5.webp", title: "Wardrobe & Dressing Area", category: "Interior" },
+  { id: 13, src: "/images/resort/cottage-room-mirror.webp", title: "Cottage Interior", category: "Interior" },
+  { id: 14, src: "/images/resort/bathroom-vanity-1.webp", title: "Bathroom Vanity", category: "Interior" },
+  { id: 15, src: "/images/resort/decor-sailboat.webp", title: "Coastal Decor", category: "Interior" },
+  { id: 16, src: "/images/resort/cottage-verandah-1.webp", title: "Cottage Verandah", category: "Exterior" },
+  { id: 17, src: "/images/resort/cottage-verandah-swing.webp", title: "Cane Swing", category: "Exterior" },
+  { id: 18, src: "/images/resort/cottage-verandah-2.webp", title: "Private Sit-out", category: "Exterior" },
 ];
 
-const CATEGORIES = ["All", "Rooms", "Interior", "Exterior", "Beach", "Nature"];
+const CATEGORIES = ["All", "Pool", "Rooms", "Interior", "Exterior"];
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -67,7 +73,7 @@ export default function GalleryPage() {
     <main className="bg-[#f8f9fa]" onKeyDown={handleKeyDown} tabIndex={-1}>
       <Hero
         title="Gallery"
-        backgroundImage="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80"
+        backgroundImage="/images/resort/pool-closeup-1.webp"
         showBookingWidget={false}
       />
 
