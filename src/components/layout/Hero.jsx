@@ -5,7 +5,7 @@ export function Hero({
   showBookingWidget = true, 
   compact = false,
   title = "Explore, Dream, Travel",
-  backgroundImage = "/assets/Agonda Beach.png"
+  backgroundImage = "/images/resort/pool-cottages-hero.webp"
 }) {
   return (
     <>

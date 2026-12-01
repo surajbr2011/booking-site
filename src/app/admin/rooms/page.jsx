@@ -58,7 +58,7 @@ export default function RoomsManagement() {
       category: formData.get("category"),
       price: formData.get("price"),
       status: formData.get("status"),
-      img: selectedImage || editingRoom?.img || "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800"
+      img: selectedImage || editingRoom?.img || "/images/resort/cottage-room-1.webp"
     };
 
     if (editingRoom) {

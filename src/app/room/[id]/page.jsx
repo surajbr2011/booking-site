@@ -23,8 +23,8 @@ export default function RoomDetailPage({ params }) {
 
   const galleryImages = [
     room.img,
-    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80"
+    "/images/resort/bathroom-vanity-1.webp",
+    "/images/resort/cottage-verandah-1.webp"
   ];
 
   const amenities = [

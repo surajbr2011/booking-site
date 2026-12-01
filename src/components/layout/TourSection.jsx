@@ -6,7 +6,7 @@ export function TourSection() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src="/assets/Agonda Beach.png" 
+          src="/images/resort/pool-garden-1.webp" 
           alt="Exotica Agonda Resort Tour Background"
           fill
           className="object-cover"

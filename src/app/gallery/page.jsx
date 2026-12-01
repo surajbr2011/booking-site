@@ -9,14 +9,27 @@ import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 
 const galleryImages = [
-  { id: 1,  src: "/assets/image 778.png",  title: "Resort Exterior",   category: "Exterior" },
-  { id: 2,  src: "/assets/image 779.png",  title: "Lush Greenery",     category: "Nature"   },
-  { id: 3,  src: "/assets/image 780.png",  title: "Garden Cottage",    category: "Rooms"    },
-  { id: 4,  src: "/assets/image 781.png",  title: "Outdoor Seating",   category: "Exterior" },
-  { id: 5,  src: "/assets/image 782.png",  title: "Resort Entrance",   category: "Exterior" },
+  { id: 1, src: "/images/resort/pool-cottages-hero.webp", title: "Pool & Garden Cottages", category: "Pool" },
+  { id: 2, src: "/images/resort/pool-garden-1.webp", title: "Poolside Garden", category: "Pool" },
+  { id: 3, src: "/images/resort/pool-closeup-1.webp", title: "Swimming Pool", category: "Pool" },
+  { id: 4, src: "/images/resort/pool-closeup-2.webp", title: "Pool & Jacuzzi", category: "Pool" },
+  { id: 5, src: "/images/resort/pool-garden-2.webp", title: "Raised Pool Deck", category: "Pool" },
+  { id: 6, src: "/images/resort/deluxe-room-1.webp", title: "Deluxe Room", category: "Rooms" },
+  { id: 7, src: "/images/resort/deluxe-room-2.webp", title: "Four-Poster Bed", category: "Rooms" },
+  { id: 8, src: "/images/resort/cottage-room-1.webp", title: "Garden Cottage", category: "Rooms" },
+  { id: 9, src: "/images/resort/cottage-room-2.webp", title: "Cottage Bedroom", category: "Rooms" },
+  { id: 10, src: "/images/resort/cottage-room-3.webp", title: "Cottage Room", category: "Rooms" },
+  { id: 11, src: "/images/resort/cottage-room-4.webp", title: "Work Desk & Tea Station", category: "Interior" },
+  { id: 12, src: "/images/resort/cottage-room-5.webp", title: "Wardrobe & Dressing Area", category: "Interior" },
+  { id: 13, src: "/images/resort/cottage-room-mirror.webp", title: "Cottage Interior", category: "Interior" },
+  { id: 14, src: "/images/resort/bathroom-vanity-1.webp", title: "Bathroom Vanity", category: "Interior" },
+  { id: 15, src: "/images/resort/decor-sailboat.webp", title: "Coastal Decor", category: "Interior" },
+  { id: 16, src: "/images/resort/cottage-verandah-1.webp", title: "Cottage Verandah", category: "Exterior" },
+  { id: 17, src: "/images/resort/cottage-verandah-swing.webp", title: "Cane Swing", category: "Exterior" },
+  { id: 18, src: "/images/resort/cottage-verandah-2.webp", title: "Private Sit-out", category: "Exterior" },
 ];
 
-const CATEGORIES = ["All", "Rooms", "Exterior", "Beach", "Nature"];
+const CATEGORIES = ["All", "Pool", "Rooms", "Interior", "Exterior"];
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -43,7 +56,7 @@ export default function GalleryPage() {
     <main className="bg-[#f8f9fa]" onKeyDown={handleKeyDown} tabIndex={-1}>
       <Hero 
         title="Gallery" 
-        backgroundImage="/assets/image 778.png"
+        backgroundImage="/images/resort/pool-closeup-1.webp"
         showBookingWidget={false}
       />
 
@@ -135,7 +148,7 @@ export default function GalleryPage() {
             >
               <div className="relative max-h-[72vh] w-auto h-[600px] aspect-video">
                 <Image
-                  src={filtered[lightboxIndex]?.src || "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80"}
+                  src={filtered[lightboxIndex]?.src || "/images/resort/pool-cottages-hero.webp"}
                   alt={filtered[lightboxIndex]?.title || "Gallery Image"}
                   fill
                   className="rounded-2xl object-contain shadow-2xl"
