@@ -224,6 +224,7 @@ export default function ContactPage() {
             src="/images/resort/pool-garden-3.webp"
             alt="Contact Us Background"
             fill
+            sizes="100vw"
             className="object-cover"
             priority
           />

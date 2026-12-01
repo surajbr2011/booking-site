@@ -151,6 +151,7 @@ export default function GalleryPage() {
                   src={filtered[lightboxIndex]?.src || "/images/resort/pool-cottages-hero.webp"}
                   alt={filtered[lightboxIndex]?.title || "Gallery Image"}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 900px"
                   className="rounded-2xl object-contain shadow-2xl"
                 />
               </div>

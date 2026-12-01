@@ -3,6 +3,7 @@ import { DatePicker } from "@/components/ui/DatePicker";
 import { rooms } from "@/lib/rooms";
 import { AlertCircle, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export function StepSelection({ selectedRoomId }) {
   const { register, setValue, formState: { errors } } = useFormContext();
@@ -27,8 +28,8 @@ export function StepSelection({ selectedRoomId }) {
               )}
             >
               <div className="flex gap-4">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 shadow-sm">
-                  <img src={room.img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt={room.title} />
+                <div className="relative w-20 h-20 rounded-2xl overflow-hidden shrink-0 shadow-sm">
+                  <Image src={room.img} alt={room.title} fill sizes="80px" className="object-cover group-hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div className="flex flex-col justify-center">
                   <h4 className="font-bold text-gray-800 text-[15px]">{room.title}</h4>

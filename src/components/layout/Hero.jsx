@@ -9,7 +9,7 @@ export function Hero({
 }) {
   return (
     <>
-      <section className={`relative ${compact ? 'h-[40vh] min-h-[280px]' : 'h-[92vh] min-h-[600px]'} flex flex-col items-center justify-center pt-24 pb-32`}>
+      <section className={`relative ${compact ? 'h-[40vh] min-h-[280px]' : 'h-[70vh] min-h-[460px] md:h-[92vh] md:min-h-[600px]'} flex flex-col items-center justify-center pt-24 pb-32`}>
         {/* Background Image Setup */}
         <div className="absolute inset-0 z-0">
           <Image 
@@ -17,7 +17,8 @@ export function Hero({
             alt="Hero Background"
             fill
             priority
-            className="object-cover"
+            sizes="100vw"
+            className="object-cover object-[50%_40%]"
           />
         </div>
         <div className="absolute inset-0 bg-black/20 z-10" />
