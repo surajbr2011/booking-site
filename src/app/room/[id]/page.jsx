@@ -4,36 +4,34 @@ import { rooms } from "@/lib/rooms";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import RoomGallery from "@/components/room/RoomGallery";
-import { Wifi, Users, Maximize, Coffee, Wind, ShieldCheck, ArrowLeft, Star } from "lucide-react";
+import { Wifi, Users, Coffee, Wind, Waves, ArrowLeft, Star, CalendarCheck } from "lucide-react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 
-const typeColors = {
-  Chill: { bg: "rgba(224,240,255,0.15)", text: "#7dd3fc", border: "rgba(125,211,252,0.4)" },
-  Relax: { bg: "rgba(255,224,240,0.15)", text: "#f9a8d4", border: "rgba(249,168,212,0.4)" },
-  Default: { bg: "rgba(232,245,233,0.15)", text: "#86efac", border: "rgba(134,239,172,0.4)" },
-};
+const badgeStyle = { bg: "rgba(224,240,255,0.15)", text: "#7dd3fc", border: "rgba(125,211,252,0.4)" };
 
 export default function RoomDetailPage({ params }) {
   const router = useRouter();
   const room = rooms.find((r) => r.id === parseInt(params.id));
 
-  if (!room) return <div className="py-20 text-center">Room not found</div>;
+  if (!room) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 px-6 text-center bg-[#f8fafc]">
+        <p className="text-xl font-bold text-[#1e293b]">This room is no longer listed.</p>
+        <Link href="/room" className="bg-[#1e81b0] text-white px-6 py-3 rounded-full font-bold text-sm">See our rooms</Link>
+      </div>
+    );
+  }
 
-  const typeStyle = typeColors[room.type] || typeColors.Default;
-
-  const galleryImages = [
-    room.img,
-    "/images/resort/bathroom-vanity-1.webp",
-    "/images/resort/cottage-verandah-1.webp"
-  ];
+  const typeStyle = badgeStyle;
+  const galleryImages = room.gallery?.length ? room.gallery : [room.img];
 
   const amenities = [
-    { icon: <Wifi size={20} />, label: "Free Wi-Fi" },
-    { icon: <Users size={20} />, label: "2 Adults" },
-    { icon: <Maximize size={20} />, label: "25 m²" },
+    { icon: <Waves size={20} />, label: room.view },
+    { icon: <Users size={20} />, label: room.guests },
     { icon: <Wind size={20} />, label: "Air Conditioning" },
-    { icon: <Coffee size={20} />, label: "Coffee Maker" },
-    { icon: <ShieldCheck size={20} />, label: "Safe Box" },
+    { icon: <Wifi size={20} />, label: "Free Wi-Fi" },
+    { icon: <Coffee size={20} />, label: "Tea / Coffee Kettle" },
   ];
 
   return (
@@ -73,7 +71,7 @@ export default function RoomDetailPage({ params }) {
                 className="text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border backdrop-blur-sm"
                 style={{ backgroundColor: typeStyle.bg, color: typeStyle.text, borderColor: typeStyle.border }}
               >
-                {room.type}
+                {room.view}
               </span>
               <span className="text-white/60 text-[11px] font-bold uppercase tracking-widest">
                 {room.category}
@@ -113,11 +111,9 @@ export default function RoomDetailPage({ params }) {
             >
               <h2 className="text-2xl font-bold text-[#1e293b] mb-4">About this Room</h2>
               <p className="text-gray-500 leading-relaxed text-base mb-10">
-                {room.desc} Experience the epitome of coastal luxury in our {room.title}.
-                Thoughtfully designed to provide a serene atmosphere, each room features premium
-                linens, artisanal furniture, and large windows that invite the gentle Agonda
-                breeze. Whether you&apos;re watching the sunset or listening to the tropical
-                chorus at dawn, your stay promises unmatched tranquility.
+                {room.desc} Thoughtfully designed to provide a serene atmosphere, each room
+                features premium linens, artisanal furniture and large windows that invite the
+                gentle Agonda breeze, just a short walk from Agonda Beach.
               </p>
 
               <h3 className="text-lg font-bold text-[#1e293b] mb-6">Room Amenities</h3>
@@ -142,11 +138,10 @@ export default function RoomDetailPage({ params }) {
               transition={{ delay: 0.15 }}
               className="bg-white rounded-[32px] p-8 shadow-xl border border-gray-100"
             >
-              <p className="text-gray-400 font-bold text-xs uppercase tracking-widest mb-2">Starting From</p>
-              <div className="flex items-baseline gap-2 mb-2">
-                <span className="text-4xl font-black text-[#1e293b]">₹{room.price}</span>
-                <span className="text-gray-400 font-medium">/ night</span>
-              </div>
+              <p className="text-gray-400 font-bold text-xs uppercase tracking-widest mb-2">Book This Room</p>
+              <p className="text-[15px] text-gray-600 leading-relaxed mb-4">
+                Send us your dates and we&apos;ll confirm availability and the rate for your stay.
+              </p>
 
               {/* Rating */}
               <div className="flex items-center gap-2 mb-8 pb-8 border-b border-gray-100">
@@ -160,7 +155,7 @@ export default function RoomDetailPage({ params }) {
 
               {/* Quick info tags */}
               <div className="flex flex-wrap gap-2 mb-8">
-                {["2 Guests", "Free WiFi", "AC", "25 m²"].map((tag) => (
+                {[room.view, room.guests, "Free WiFi", "AC"].map((tag) => (
                   <span key={tag} className="text-xs font-semibold text-[#1e81b0] bg-[#e0f0ff] px-3 py-1.5 rounded-full">
                     {tag}
                   </span>
@@ -169,10 +164,10 @@ export default function RoomDetailPage({ params }) {
 
               <div className="space-y-3">
                 <button
-                  onClick={() => router.push(`/contact?room=${encodeURIComponent(room.title)}&type=book`)}
+                  onClick={() => router.push(`/booking?roomId=${room.id}`)}
                   className="w-full bg-[#1e81b0] hover:bg-[#15648a] text-white py-4 rounded-2xl font-bold shadow-lg transition-all active:scale-[0.98] text-sm"
                 >
-                  Book Now
+                  <span className="inline-flex items-center gap-2"><CalendarCheck size={16} /> Book Now</span>
                 </button>
                 <button
                   onClick={() => router.push(`/contact?room=${encodeURIComponent(room.title)}&type=inquire`)}

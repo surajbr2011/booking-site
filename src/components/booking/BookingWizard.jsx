@@ -6,17 +6,16 @@ import { useForm, FormProvider } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, User, CreditCard, ChevronRight, ChevronLeft, Check, Loader2 } from "lucide-react";
+import { Calendar, User, ClipboardCheck, ChevronRight, ChevronLeft, Check, Loader2, Send } from "lucide-react";
 import { rooms } from "@/lib/rooms";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { RazorpayMock } from "@/components/booking/RazorpayMock";
 import { saveBooking } from "@/lib/bookings";
 
 // Modular steps
 import { StepSelection } from "./wizard/StepSelection";
 import { StepInformation } from "./wizard/StepInformation";
-import { StepPayment } from "./wizard/StepPayment";
+import { StepReview } from "./wizard/StepReview";
 import { BookingSuccess } from "./wizard/BookingSuccess";
 import Image from "next/image";
 
@@ -24,7 +23,7 @@ import Image from "next/image";
 const step1Schema = yup.object({
   checkIn: yup.date().required("Check-in date is required").min(new Date(new Date().setHours(0,0,0,0)), "Check-in must be today or later"),
   checkOut: yup.date().required("Check-out date is required").min(yup.ref('checkIn'), "Check-out must be after check-in"),
-  roomId: yup.number().required("Please select a room"),
+  roomId: yup.number().typeError("Please select a room").required("Please select a room"),
   guests: yup.number().min(1, "At least 1 guest").max(4, "Max 4 guests per room").required(),
 });
 
@@ -41,7 +40,7 @@ export function BookingWizard() {
   const [step, setStep] = useState(1);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [isRazorpayOpen, setIsRazorpayOpen] = useState(false);
+  const [reference, setReference] = useState("");
 
   const searchParams = useSearchParams();
   const urlCheckIn = searchParams.get("checkIn");
@@ -53,7 +52,7 @@ export function BookingWizard() {
     defaultValues: {
       checkIn: urlCheckIn || "",
       checkOut: urlCheckOut || "",
-      roomId: urlRoomId ? Number(urlRoomId) : 1,
+      roomId: rooms.some(r => r.id === Number(urlRoomId)) ? Number(urlRoomId) : rooms[0].id,
       guests: 1,
       firstName: "",
       lastName: "",
@@ -67,7 +66,7 @@ export function BookingWizard() {
   useEffect(() => {
     if (urlCheckIn) setValue("checkIn", urlCheckIn);
     if (urlCheckOut) setValue("checkOut", urlCheckOut);
-    if (urlRoomId) setValue("roomId", Number(urlRoomId));
+    if (urlRoomId && rooms.some(r => r.id === Number(urlRoomId))) setValue("roomId", Number(urlRoomId));
   }, [urlCheckIn, urlCheckOut, urlRoomId, setValue]);
 
   const selectedRoomId = watch("roomId");
@@ -83,43 +82,38 @@ export function BookingWizard() {
     return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
   }, [checkIn, checkOut]);
 
-  const guestPrice = useMemo(() => (Number(guests) - 1) * 1000, [guests]);
-  const totalPrice = useMemo(() => {
-    if (!selectedRoom || nights <= 0) return 0;
-    return (selectedRoom.price + guestPrice) * nights;
-  }, [selectedRoom, nights, guestPrice]);
-
   const handleNext = async () => {
     const isValid = await trigger();
     if (isValid) setStep(prev => prev + 1);
   };
 
   const handleBack = () => setStep(prev => prev - 1);
-  const onSubmit = async () => setIsRazorpayOpen(true);
-
   const formData = watch();
 
-  const handlePaymentSuccess = () => {
-    setIsRazorpayOpen(false);
+  const onSubmit = () => {
+    // Only the Review step submits; Enter on earlier steps moves forward instead.
+    if (step < 3) {
+      handleNext();
+      return;
+    }
     setIsProcessing(true);
-    
-    saveBooking({
+    const saved = saveBooking({
       guest: `${formData.firstName} ${formData.lastName}`,
       email: formData.email,
+      phone: formData.phone,
       room: selectedRoom?.title,
       checkIn: formData.checkIn,
       checkOut: formData.checkOut,
-      amount: totalPrice
+      guests: Number(formData.guests),
     });
-
-    setTimeout(() => {
-      setIsProcessing(false);
-      setIsSuccess(true);
-    }, 1500);
+    setReference(saved?.id || `EXO-${Date.now().toString().slice(-6)}`);
+    setIsProcessing(false);
+    setIsSuccess(true);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   if (isSuccess) {
-    return <BookingSuccess formData={formData} selectedRoom={selectedRoom} nights={nights} totalPrice={totalPrice} />;
+    return <BookingSuccess formData={formData} selectedRoom={selectedRoom} nights={nights} reference={reference} />;
   }
 
   return (
@@ -131,7 +125,7 @@ export function BookingWizard() {
           {[
             { id: 1, label: "Selection", icon: Calendar },
             { id: 2, label: "Your Info", icon: User },
-            { id: 3, label: "Payment", icon: CreditCard },
+            { id: 3, label: "Review", icon: ClipboardCheck },
           ].map((s) => (
             <div key={s.id} className="flex items-center gap-3 shrink-0">
               <div className={cn(
@@ -167,13 +161,13 @@ export function BookingWizard() {
               )}
               {step === 3 && (
                 <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                  <StepPayment 
-                    selectedRoom={selectedRoom} 
-                    nights={nights} 
-                    guests={guests} 
-                    totalPrice={totalPrice} 
-                    checkIn={checkIn} 
-                    checkOut={checkOut} 
+                  <StepReview
+                    selectedRoom={selectedRoom}
+                    nights={nights}
+                    guests={guests}
+                    checkIn={checkIn}
+                    checkOut={checkOut}
+                    formData={formData}
                   />
                 </motion.div>
               )}
@@ -181,17 +175,17 @@ export function BookingWizard() {
 
             <div className="mt-12 flex gap-4">
               {step > 1 && (
-                <Button type="button" onClick={handleBack} disabled={isProcessing} className="flex-1 bg-white border-2 border-gray-200 text-gray-500 hover:bg-gray-50 hover:border-gray-300 py-4 font-bold">
+                <Button key="back" type="button" onClick={handleBack} disabled={isProcessing} className="flex-1 bg-white border-2 border-gray-200 text-gray-500 hover:bg-gray-50 hover:border-gray-300 py-4 font-bold">
                   <ChevronLeft className="mr-2" size={20} /> Back
                 </Button>
               )}
               {step < 3 ? (
-                <Button type="button" onClick={handleNext} className="flex-1 bg-[#1e81b0] py-4 text-white hover:shadow-xl hover:shadow-[#1e81b0]/20 transition-all font-bold group">
+                <Button key="next" type="button" onClick={handleNext} className="flex-1 bg-[#1e81b0] py-4 text-white hover:shadow-xl hover:shadow-[#1e81b0]/20 transition-all font-bold group">
                   Continue <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Button>
               ) : (
-                <Button type="submit" disabled={isProcessing} className="flex-1 bg-[#1e81b0] py-4 text-white font-black text-lg shadow-xl shadow-blue-500/20">
-                  {isProcessing ? <><Loader2 className="mr-2 animate-spin" size={20} /> Processing...</> : `Pay ₹${totalPrice} Now`}
+                <Button key="submit" type="submit" disabled={isProcessing} className="flex-1 bg-[#1e81b0] py-4 text-white font-black text-lg shadow-xl shadow-blue-500/20">
+                  {isProcessing ? <><Loader2 className="mr-2 animate-spin" size={20} /> Sending...</> : <><Send className="mr-2" size={20} /> Send Booking Request</>}
                 </Button>
               )}
             </div>
@@ -206,7 +200,7 @@ export function BookingWizard() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
               <h3 className="text-white font-black text-xl leading-tight">{selectedRoom?.title}</h3>
-              <p className="text-white/80 text-sm font-medium"> Luxury Stay</p>
+              <p className="text-white/80 text-sm font-medium">{selectedRoom?.view}</p>
             </div>
           </div>
           <div className="p-8">
@@ -227,19 +221,18 @@ export function BookingWizard() {
                   <p className="font-bold text-[#1e293b]">{nights} {nights === 1 ? 'Night' : 'Nights'}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Total</p>
-                  <p className="text-2xl font-black text-[#1e81b0]">₹{totalPrice}</p>
+                  <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Guests</p>
+                  <p className="font-bold text-[#1e293b]">{guests}</p>
                 </div>
               </div>
               <div className="bg-blue-50/50 p-4 rounded-2xl border border-blue-100/50">
-                <p className="text-[11px] text-[#1e81b0] font-bold leading-relaxed">* All taxes and fees are included in the final price.</p>
+                <p className="text-[11px] text-[#1e81b0] font-bold leading-relaxed">Our team will confirm availability and the rate for your stay. No payment is taken online.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <RazorpayMock isOpen={isRazorpayOpen} onClose={() => setIsRazorpayOpen(false)} onSuccess={handlePaymentSuccess} amount={totalPrice} />
     </div>
   );
 }

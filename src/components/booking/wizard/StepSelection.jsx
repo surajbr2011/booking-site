@@ -33,7 +33,7 @@ export function StepSelection({ selectedRoomId }) {
                 </div>
                 <div className="flex flex-col justify-center">
                   <h4 className="font-bold text-gray-800 text-[15px]">{room.title}</h4>
-                  <p className="text-[#1e81b0] font-black text-lg">₹{room.price}/- <span className="text-[10px] text-gray-400 font-medium">per night</span></p>
+                  <p className="text-[#1e81b0] font-bold text-xs uppercase tracking-wider mt-1">{room.view}</p>
                 </div>
               </div>
               {selectedRoomId == room.id && (

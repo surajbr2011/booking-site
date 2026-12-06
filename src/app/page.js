@@ -29,14 +29,15 @@ export default function Home() {
         <section className="pb-24 px-6 pt-2">
           <div className="max-w-[1200px] mx-auto">
             <div className="text-center mb-16">
-            <h2 className="text-[32px] md:text-[40px] font-bold text-[#2a303c] tracking-tight">Discover Our Rooms (Limited)</h2>
+            <h2 className="text-[32px] md:text-[40px] font-bold text-[#2a303c] tracking-tight">Our Rooms</h2>
+            <p className="mt-3 text-[16px] text-[#64748b]">Two room categories, both looking out over our pool.</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-[900px] mx-auto">
             {isLoading ? (
-              [...Array(6)].map((_, i) => <RoomSkeleton key={i} />)
+              [...Array(2)].map((_, i) => <RoomSkeleton key={i} />)
             ) : (
-              rooms.slice(0, 6).map((room) => (
+              rooms.map((room) => (
                 <div key={room.id} className="bg-white rounded-[40px] p-[22px] flex flex-col shadow-[0_10px_40px_rgba(0,0,0,0.06)] border border-gray-50 transition-transform duration-300 hover:-translate-y-1">
                   
                   {/* Title */}
@@ -48,7 +49,7 @@ export default function Home() {
                       src={room.img} 
                       alt={room.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, 450px"
                       className="object-cover transition-transform duration-700 hover:scale-105" 
                     />
                   </div>
@@ -56,16 +57,18 @@ export default function Home() {
                   {/* Badges */}
                   <div className="flex items-center gap-[14px] px-2 mb-4">
                     <span className={`${room.id % 2 === 0 ? 'bg-[#fce7f3] text-[#db2777]' : 'bg-[#d1fae5] text-[#059669]'} text-[10px] font-bold px-[12px] py-[4px] rounded-full uppercase tracking-wider`}>
-                      {room.type}
+                      {room.view}
                     </span>
                     <span className="text-[#94a3b8] text-[11px] font-medium tracking-wide">
-                      {room.category}
+                      {room.guests}
                     </span>
                   </div>
 
                   {/* Footer */}
                   <div className="flex items-center justify-between px-2 pb-2 mt-auto">
-                    <span className="text-[19px] sm:text-[20px] font-bold text-[#1e293b] tracking-tight">₹{room.price}/-</span>
+                    <Link href={`/room/${room.id}`} className="text-[14px] font-bold text-[#1e81b0] hover:underline">
+                      View details
+                    </Link>
                     <button 
                       onClick={() => handleBook(room.id)}
                       aria-label={`Book ${room.title}`}
@@ -124,19 +127,19 @@ export default function Home() {
             <div className="w-full md:w-[55%] rounded-[40px] overflow-hidden shadow-lg aspect-[1.4/1] relative flex-shrink-0">
               <Image 
                 src="/images/resort/cottage-room-1.webp" 
-                alt="Garden AC Cottage Interior" 
+                alt="Deluxe Garden & Pool View Room" 
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover" 
               />
             </div>
             <div className="w-full md:w-[45%] flex flex-col gap-5 max-w-[420px]">
-              <h3 className="text-[28px] md:text-[32px] font-bold text-[#0a0a0a] leading-tight">Garden AC Cottage</h3>
+              <h3 className="text-[28px] md:text-[32px] font-bold text-[#0a0a0a] leading-tight">Deluxe Garden &amp; Pool View Room</h3>
               <p className="text-[17px] text-[#4a5568] leading-[1.6]">
-                The Exotica Agonda&apos;s Garden AC Cottage room is a sanctuary of serenity nestled amidst the lush greenery of Agonda.
+                A bright garden cottage with a four-poster bed and a private sit-out with a cane swing, looking out over the gardens and the pool.
               </p>
               <div className="mt-1">
-                <Link href="/room/2" className="flex items-center w-fit text-[15px] font-bold text-[#2a303c] hover:text-[#1e81b0] transition-colors group">
+                <Link href="/room/1" className="flex items-center w-fit text-[15px] font-bold text-[#2a303c] hover:text-[#1e81b0] transition-colors group">
                     <svg className="w-[18px] h-[18px] mr-2 text-[#2a303c] group-hover:text-[#1e81b0] transition-colors" viewBox="0 0 24 24" fill="currentColor">
                       <rect width="24" height="24" rx="4" />
                       <path d="M10 17l5-5-5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -150,12 +153,12 @@ export default function Home() {
           {/* Row 2 */}
           <div className="flex flex-col-reverse md:flex-row gap-10 md:gap-14 items-center">
             <div className="w-full md:w-[45%] flex flex-col gap-5 max-w-[420px] md:ml-auto">
-              <h3 className="text-[28px] md:text-[32px] font-bold text-[#0a0a0a] leading-tight">Beach View</h3>
+              <h3 className="text-[28px] md:text-[32px] font-bold text-[#0a0a0a] leading-tight">Pool View</h3>
               <p className="text-[17px] text-[#4a5568] leading-[1.6]">
-                As you step into the Garden AC Cottage room at The Exotica Agonda, you are greeted by a sense of tranquility. The room is thoughtfully designed with a fusion of contemporary elegance and rustic charm.
+                Our pool sits at the heart of the resort, surrounded by palms and garden cottages. Take a swim or unwind on the sun deck. Our Superior King Room looks straight out over it.
               </p>
               <div className="mt-1">
-                <Link href="/room/3" className="flex items-center w-fit text-[15px] font-bold text-[#2a303c] hover:text-[#1e81b0] transition-colors group">
+                <Link href="/room/2" className="flex items-center w-fit text-[15px] font-bold text-[#2a303c] hover:text-[#1e81b0] transition-colors group">
                     <svg className="w-[18px] h-[18px] mr-2 text-[#2a303c] group-hover:text-[#1e81b0] transition-colors" viewBox="0 0 24 24" fill="currentColor">
                       <rect width="24" height="24" rx="4" />
                       <path d="M10 17l5-5-5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
