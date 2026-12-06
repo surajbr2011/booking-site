@@ -32,7 +32,7 @@ export const saveBooking = (bookingData) => {
   const newBooking = {
     ...bookingData,
     id: `EXO-${Math.floor(10000 + Math.random() * 90000)}`,
-    status: "Confirmed", // Default for paid bookings
+    status: "Pending", // booking request; the resort confirms it
     date: new Date().toISOString().split('T')[0],
   };
 

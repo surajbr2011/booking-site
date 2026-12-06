@@ -10,7 +10,7 @@ export const metadata = {
     default: "Exotica Agonda | Luxury Resort in Goa",
     template: "%s | Exotica Agonda"
   },
-  description: "Experience the ultimate beach luxury at Exotica Agonda. Exclusive cottages, fine dining, and serene Agonda beach views.",
+  description: "Experience the ultimate beach luxury at Exotica Agonda. Garden and pool view rooms, a short walk from Agonda Beach.",
   keywords: ["Agonda Beach", "Goa Hotel", "Luxury Resort Goa", "Beach Resort Agonda", "Exotica Agonda"],
   authors: [{ name: "Exotica Agonda" }],
   openGraph: {

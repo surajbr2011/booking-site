@@ -133,7 +133,7 @@ export default function RoomsManagement() {
               <div className="p-8 flex-grow">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[10px] font-black text-[#1e81b0] uppercase tracking-widest">{room.category}</span>
-                  <span className="text-sm font-black text-gray-800">₹{room.price}/-</span>
+                  <span className="text-sm font-black text-gray-800">{room.price ? `₹${room.price}/-` : "Rate on request"}</span>
                 </div>
                 <h3 className="font-black text-xl text-gray-800 mb-4">{room.title}</h3>
                 <div className="flex items-center justify-between pt-6 border-t border-gray-50">
@@ -182,7 +182,7 @@ export default function RoomsManagement() {
                      </div>
                    </td>
                    <td className="px-8 py-6 text-sm font-bold text-gray-500">{room.category}</td>
-                   <td className="px-8 py-6 font-black text-gray-800 text-sm">₹{room.price}</td>
+                   <td className="px-8 py-6 font-black text-gray-800 text-sm">{room.price ? `₹${room.price}` : "On request"}</td>
                    <td className="px-8 py-6">
                      <span className={cn(
                        "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
