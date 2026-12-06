@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-export function BookingWidget() {
+export function BookingWidget({ overlap = true }) {
   const router = useRouter();
   const checkInRef = useRef(null);
   const checkOutRef = useRef(null);
@@ -67,7 +67,7 @@ export function BookingWidget() {
   };
 
   return (
-    <div className="relative -mt-24 md:-mt-[176px] z-30 max-w-[940px] mx-auto px-4 sm:px-6 mb-16 drop-shadow-[0_16px_32px_rgba(0,0,0,0.15)] font-sans">
+    <div className={cn("relative z-30 max-w-[940px] mx-auto px-4 sm:px-6 mb-16 drop-shadow-[0_16px_32px_rgba(0,0,0,0.15)] font-sans", overlap ? "-mt-24 md:-mt-[176px]" : "mt-6 md:mt-10")}>
       <div className="flex flex-col">
 
         {/* Top Tab Fragment */}
