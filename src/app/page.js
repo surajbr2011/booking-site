@@ -23,13 +23,47 @@ export default function Home() {
   return (
     <>
       <HeroBanner
-        title="The Exotica Agonda – Resort near Agonda Beach, South Goa"
+        srTitle="The Exotica Agonda – Resort near Agonda Beach, South Goa"
         slides={[
-          { src: "/images/hero/escape-to-paradise.webp", alt: "Escape to Paradise. Experience the perfect blend of comfort, nature and coastal beauty at The Exotica Agonda." },
-          { src: "/images/hero/make-memories-experience-goa.webp", alt: "Make Memories. Experience Goa. Your dream holiday begins at The Exotica Agonda. Come for the beauty, stay for the experience." },
-          { src: "/images/hero/stay-close-to-nature.webp", alt: "Stay Close to Nature. Surrounded by natural beauty, every moment becomes a beautiful memory." },
-          { src: "/images/hero/coastal-getaway.webp", alt: "Your Perfect Coastal Getaway. Relax, unwind and embrace the tropical charm of South Goa." },
-          { src: "/images/hero/where-serenity-meets-the-sea.webp", alt: "Where Serenity Meets the Sea. Discover peaceful moments and unforgettable experiences near the beautiful Agonda Beach." },
+          {
+            src: "/images/hero/slide-pool-cottages.webp",
+            alt: "Pool in front of the garden cottages at The Exotica Agonda",
+            title: ["Escape to", "Paradise"],
+            text: "Experience the perfect blend of comfort, nature, and coastal beauty at",
+            highlight: "Exotica Agonda.",
+          },
+          {
+            src: "/images/hero/slide-garden-path.webp",
+            alt: "Garden pathway between the cottages under the palms",
+            title: ["Where Serenity", "Meets the Sea"],
+            text: "Discover peaceful moments and unforgettable experiences near the beautiful",
+            highlight: "Agonda Beach.",
+          },
+          {
+            src: "/images/hero/slide-verandah-swing.webp",
+            alt: "Cane swing on a cottage verandah",
+            title: ["Your Perfect", "Coastal Getaway"],
+            text: "Relax, unwind, and embrace the tropical charm of",
+            highlight: "South Goa.",
+            position: "65% 50%",
+          },
+          {
+            src: "/images/hero/slide-cottage-front.webp",
+            alt: "Cottage front with palms and a cane swing",
+            title: ["Stay Close to", "Nature"],
+            text: "Surrounded by natural beauty, every moment becomes a",
+            highlight: "beautiful memory.",
+            position: "60% 50%",
+          },
+          {
+            src: "/images/hero/slide-bedroom.webp",
+            alt: "Four-poster bed in a room at The Exotica Agonda",
+            title: ["Make Memories.", "Experience Goa."],
+            text: "Your dream holiday begins at",
+            highlight: "Exotica Agonda.",
+            after: "Come for the beauty, stay for the experience.",
+            position: "60% 50%",
+          },
         ]}
       />
       <div className="bg-[#A0E0EF] pt-1">

@@ -3,7 +3,7 @@ import ClientLayout from "@/components/layout/ClientLayout";
 import "./globals.css";
 
 // Headings: Playfair Display (elegant serif, matches the logo). Body: Poppins.
-const heading = Playfair_Display({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+const heading = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-heading", display: "swap" });
 const body = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800", "900"],
