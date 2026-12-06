@@ -57,7 +57,7 @@ export default function AttractionPage() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   return (
-    <main className="bg-[#f4f7f9]">
+    <main className="bg-[#A0E0EF]">
       <Hero 
         title="Attractions" 
         backgroundImage="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&q=80"
@@ -70,7 +70,7 @@ export default function AttractionPage() {
             <motion.span 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-[#1e81b0] font-black uppercase tracking-[0.2em] text-xs mb-3 block"
+              className="text-[#0b5f86] font-black uppercase tracking-[0.2em] text-xs mb-3 block"
             >
               Beyond the Resort
             </motion.span>
@@ -87,7 +87,7 @@ export default function AttractionPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-gray-500 font-medium max-w-md text-sm leading-relaxed"
+            className="text-gray-700 font-medium max-w-md text-sm leading-relaxed"
           >
             Discover the vibrant culture, hidden beaches, and historical landmarks that make Agonda one of the most beloved destinations in South Goa.
           </motion.p>

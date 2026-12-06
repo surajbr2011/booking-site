@@ -1,9 +1,15 @@
-import { Inter, Outfit } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
 import ClientLayout from "@/components/layout/ClientLayout";
 import "./globals.css";
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Headings: Playfair Display (elegant serif, matches the logo). Body: Poppins.
+const heading = Playfair_Display({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+const body = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata = {
   title: {
@@ -53,14 +59,14 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={`${outfit.variable} ${inter.variable} scroll-smooth`}>
+    <html lang="en" className={`${heading.variable} ${body.variable} scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans antialiased text-gray-900 bg-gray-50 flex flex-col min-h-screen">
+      <body className="font-sans antialiased text-gray-900 bg-[#A0E0EF] flex flex-col min-h-screen">
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

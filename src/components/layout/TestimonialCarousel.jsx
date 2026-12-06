@@ -37,7 +37,7 @@ export function TestimonialCarousel() {
   const getRightIndex = () => (currentIndex + 1) % testimonials.length;
 
   return (
-    <section className="py-24 px-6 bg-[#f8f9fa] overflow-hidden relative">
+    <section className="py-24 px-6 bg-[#A0E0EF] overflow-hidden relative">
       <h2 className="text-3xl md:text-[40px] font-bold text-[#1a7ca3] text-center mb-28 tracking-tight">What Customers Say About Us</h2>
       
       <div className="flex justify-center items-center w-full mx-auto relative h-[360px] md:h-[300px]">

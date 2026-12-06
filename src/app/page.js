@@ -21,16 +21,24 @@ export default function Home() {
 
   return (
     <>
-      <Hero />
+      <Hero
+        images={[
+          "/images/resort/pool-cottages-hero.webp",
+          "/images/resort/pool-garden-1.webp",
+          "/images/resort/deluxe-room-1.webp",
+          "/images/resort/cottage-verandah-2.webp",
+          "/images/resort/pool-closeup-1.webp",
+        ]}
+      />
       
-      <div className="bg-[#f4f7f9] pt-1">
+      <div className="bg-[#A0E0EF] pt-1">
 
         {/* Discover Our Rooms Section */}
         <section className="pb-24 px-6 pt-2">
           <div className="max-w-[1200px] mx-auto">
             <div className="text-center mb-16">
             <h2 className="text-[32px] md:text-[40px] font-bold text-[#2a303c] tracking-tight">Our Rooms</h2>
-            <p className="mt-3 text-[16px] text-[#64748b]">Two room categories, both looking out over our pool.</p>
+            <p className="mt-3 text-[16px] text-[#334155]">Two room categories, both looking out over our pool.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-[900px] mx-auto">
@@ -88,7 +96,7 @@ export default function Home() {
       </div>
 
       {/* The Exotica Agonda Description */}
-      <section className="py-20 px-6 bg-[#f8f6f0] overflow-hidden">
+      <section className="py-20 px-6 bg-[#A0E0EF] overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="rounded-[40px] overflow-hidden shadow-lg border-4 border-[#1e81b0] w-[90%] mx-auto lg:w-full relative drop-shadow-sm aspect-[4/3]">
             <Image 
@@ -100,7 +108,7 @@ export default function Home() {
             />
           </div>
           <div className="flex flex-col items-start gap-6 pt-2">
-            <h2 className="text-[32px] md:text-[38px] font-bold text-[#1e81b0] leading-tight mb-2">The Exotica Agonda</h2>
+            <h2 className="text-[32px] md:text-[38px] font-bold text-[#0b5f86] leading-tight mb-2">The Exotica Agonda</h2>
             <p className="text-[#374151] leading-[1.8] text-[15px] md:text-[16px] font-medium">
               Nestled in the heart of the serene village of Agonda, Goa, The Exotica Agonda stands as a testament to the exquisite beauty and tranquility of this coastal paradise. This boutique resort offers a sublime retreat for travelers seeking a harmonious blend of modern luxury and natural splendor. Its prime location places it in close proximity to Agonda Beach.
             </p>
@@ -117,8 +125,8 @@ export default function Home() {
       <DestinationsSection />
 
       {/* Read Before You Book */}
-      <section className="py-24 px-6 bg-[#f4f6f7]">
-        <h2 className="text-[32px] md:text-[40px] font-bold text-[#1e81b0] text-center mb-16 tracking-tight">Read Before You Book</h2>
+      <section className="py-24 px-6 bg-[#A0E0EF]">
+        <h2 className="text-[32px] md:text-[40px] font-bold text-[#0b5f86] text-center mb-16 tracking-tight">Read Before You Book</h2>
         
         <div className="max-w-[1000px] mx-auto flex flex-col gap-24">
           
