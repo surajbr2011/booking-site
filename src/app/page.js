@@ -1,6 +1,7 @@
 "use client";
 
-import { Hero } from "@/components/layout/Hero";
+import { HeroBanner } from "@/components/layout/HeroBanner";
+import { BookingWidget } from "@/components/layout/BookingWidget";
 import { TourSection } from "@/components/layout/TourSection";
 import { DestinationsSection } from "@/components/layout/DestinationsSection";
 import { TestimonialCarousel } from "@/components/layout/TestimonialCarousel";
@@ -21,15 +22,19 @@ export default function Home() {
 
   return (
     <>
-      <Hero
-        images={[
-          "/images/resort/pool-cottages-hero.webp",
-          "/images/resort/pool-garden-1.webp",
-          "/images/resort/deluxe-room-1.webp",
-          "/images/resort/cottage-verandah-2.webp",
-          "/images/resort/pool-closeup-1.webp",
+      <HeroBanner
+        title="The Exotica Agonda – Resort near Agonda Beach, South Goa"
+        slides={[
+          { src: "/images/hero/escape-to-paradise.webp", alt: "Escape to Paradise. Experience the perfect blend of comfort, nature and coastal beauty at The Exotica Agonda." },
+          { src: "/images/hero/make-memories-experience-goa.webp", alt: "Make Memories. Experience Goa. Your dream holiday begins at The Exotica Agonda. Come for the beauty, stay for the experience." },
+          { src: "/images/hero/stay-close-to-nature.webp", alt: "Stay Close to Nature. Surrounded by natural beauty, every moment becomes a beautiful memory." },
+          { src: "/images/hero/coastal-getaway.webp", alt: "Your Perfect Coastal Getaway. Relax, unwind and embrace the tropical charm of South Goa." },
+          { src: "/images/hero/where-serenity-meets-the-sea.webp", alt: "Where Serenity Meets the Sea. Discover peaceful moments and unforgettable experiences near the beautiful Agonda Beach." },
         ]}
       />
+      <div className="bg-[#A0E0EF] pt-1">
+        <BookingWidget overlap={false} />
+      </div>
       
       <div className="bg-[#A0E0EF] pt-1">
 

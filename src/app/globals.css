@@ -30,9 +30,15 @@ body {
 .kb-in  { animation: kb-zoom-in 8s ease-out forwards; will-change: transform; }
 .kb-out { animation: kb-zoom-out 8s ease-out forwards; will-change: transform; }
 .kb-loop { animation: kb-zoom-in 20s ease-in-out infinite alternate; will-change: transform; }
+/* Banners with text in the image: very gentle zoom so nothing gets clipped */
+@keyframes kb-soft-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.04); }
+}
+.kb-soft { animation: kb-soft-zoom 8s ease-out forwards; will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
-  .kb-in, .kb-out, .kb-loop { animation: none; }
+  .kb-in, .kb-out, .kb-loop, .kb-soft { animation: none; }
 }
 
 @layer utilities {
