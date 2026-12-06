@@ -41,7 +41,10 @@ export function HeroBanner({ slides, title }) {
       {/* Page title for search engines and screen readers (the banners carry the visible headlines) */}
       <h1 className="sr-only">{title}</h1>
 
-      <div className="relative w-full aspect-[1672/941] overflow-hidden">
+      {/* Phones: the banner fills the width at its own 16:9 shape.
+          Desktop: height is capped so the text in the banner doesn't grow huge on wide
+          screens; the banner is shown whole and the sides are filled with a blurred copy. */}
+      <div className="relative w-full aspect-[1672/941] md:aspect-auto md:h-[min(70vh,620px)] md:min-h-[440px] overflow-hidden">
         {slides.map((slide, i) => {
           const isActive = i === active;
           const kb = isActive || i === prev ? "kb-soft" : "";
@@ -52,14 +55,24 @@ export function HeroBanner({ slides, title }) {
               style={{ opacity: isActive ? 1 : 0 }}
               aria-hidden={!isActive}
             >
+              {/* Blurred fill for the sides on wide screens */}
+              <div className="hidden md:block absolute inset-0" aria-hidden="true">
+                <Image
+                  src={slide.src}
+                  alt=""
+                  fill
+                  sizes="40vw"
+                  className="object-cover scale-110 blur-2xl brightness-[0.55]"
+                />
+              </div>
               <div className={`absolute inset-0 ${kb}`}>
                 <Image
                   src={slide.src}
                   alt={slide.alt}
                   fill
                   priority={i === 0}
-                  sizes="100vw"
-                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 1100px"
+                  className="object-cover md:object-contain"
                 />
               </div>
             </div>
