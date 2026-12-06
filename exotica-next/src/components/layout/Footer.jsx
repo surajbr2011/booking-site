@@ -53,6 +53,14 @@ export function Footer() {
         
         {/* Stay Connected */}
         <div className="flex flex-col gap-5 max-w-xs">
+          <Image
+            src="/images/brand/exotica-logo-gold.png"
+            alt="The Exotica Agonda by Raghaleela Group"
+            width={660}
+            height={654}
+            sizes="140px"
+            className="w-[130px] md:w-[140px] h-auto -mt-2"
+          />
           <h4 className="text-xl font-bold text-[#2a303c] mb-1">Stay Connected</h4>
           <p className="text-[15px] text-[#4a5568] leading-snug">
             Val 101/5 - Agonda Beach Rd, Agonda,<br />
