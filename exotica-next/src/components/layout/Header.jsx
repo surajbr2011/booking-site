@@ -116,32 +116,59 @@ export function Header() {
   const router = useRouter();
   const isAdmin = pathname?.startsWith("/admin");
   const [isOpen, setIsOpen] = useState(false);
-  const isLightPage = pathname === "/booking";
+  const [scrolled, setScrolled] = useState(false);
+  const isLightPageRaw = pathname === "/booking";
   const { guest, logout } = useGuestAuth();
 
+  // Header stays fixed at the top; it turns solid once the page is scrolled.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
   if (isAdmin) return null;
+
+  const solid = scrolled && !isOpen;
+  // Dark text on the solid (white) header and on light pages
+  const isLightPage = solid || isLightPageRaw;
 
   const navClass = (bold) =>
     cn(
       "hover:text-[#1e81b0] transition-colors text-[14px] tracking-wide whitespace-nowrap",
       bold ? "font-bold" : "font-medium",
-      isLightPage ? "text-[#1e293b]" : "text-white"
+      isLightPage ? "text-[#1e293b]" : "text-white drop-shadow-sm"
     );
 
   const close = () => setIsOpen(false);
 
   return (
     <header suppressHydrationWarning className={cn(
-      "absolute top-0 w-full z-50 px-6 py-6 flex justify-between items-center transition-colors duration-300",
+      "fixed top-0 left-0 w-full z-50 transition-all duration-300",
+      solid ? "bg-white/95 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.08)]" : "bg-transparent",
       isLightPage ? "text-[#1e293b]" : "text-white"
     )}>
+      <div className={cn(
+        "max-w-[1400px] mx-auto px-4 sm:px-6 flex justify-between items-center transition-all duration-300",
+        solid ? "py-2" : "py-4 md:py-6"
+      )}>
 
-      <div className="flex items-center gap-2">
-        <Logo variant={isLightPage ? "dark" : "light"} />
-      </div>
+      <Logo size={solid ? "xs" : "md"} />
 
       {/* Desktop Navigation */}
-      <div className="hidden md:flex items-center gap-6 lg:gap-8 mt-2">
+      <div className="hidden md:flex items-center gap-6 lg:gap-8">
         <nav className="flex gap-6 lg:gap-8">
           <Link href="/" className={navClass(true)}>Home</Link>
           <Link href="/about" className={navClass()}>About us</Link>
@@ -156,12 +183,14 @@ export function Header() {
       {/* Mobile Menu Button */}
       <button
         suppressHydrationWarning
-        className={cn("md:hidden z-50", isLightPage && !isOpen ? "text-[#1e293b]" : "text-white")}
+        className={cn("md:hidden relative z-[60] p-2 -mr-2", isLightPage && !isOpen ? "text-[#1e293b]" : "text-white")}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle menu"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
       >
         {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
       </button>
+      </div>
 
       {/* Mobile Navigation */}
       <AnimatePresence>
@@ -170,7 +199,7 @@ export function Header() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-0 left-0 w-full h-screen bg-black/95 text-white flex flex-col items-center justify-center gap-7 -z-10"
+            className="fixed inset-0 h-[100dvh] bg-black/95 text-white flex flex-col items-center justify-center gap-7 z-[55]"
           >
             <Link href="/" onClick={close} className="text-2xl hover:text-[#1e81b0] transition-colors">Home</Link>
             <Link href="/about" onClick={close} className="text-2xl hover:text-[#1e81b0] transition-colors">About Us</Link>
