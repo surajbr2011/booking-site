@@ -167,13 +167,17 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="w-full md:w-[55%] rounded-[40px] overflow-hidden shadow-lg aspect-[1.4/1] relative flex-shrink-0">
-              <Image 
-                src="/images/resort/pool-garden-2.webp" 
-                alt="Pool and garden cottages at The Exotica Agonda" 
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover" 
+            <div className="w-full md:w-[55%] rounded-[40px] overflow-hidden shadow-lg aspect-square md:aspect-[1.2/1] relative flex-shrink-0 bg-[#0f172a]">
+              <video
+                className="absolute inset-0 w-full h-full object-cover"
+                src="/videos/pool-view.mp4"
+                poster="/videos/pool-view-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Aerial view of the pool and garden cottages at The Exotica Agonda"
               />
             </div>
           </div>
