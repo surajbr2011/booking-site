@@ -11,7 +11,7 @@ export default function AboutPage() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <main className="bg-[#f9f7f2]">
+    <main className="bg-[#A0E0EF]">
       <Hero 
         title="About Us" 
         backgroundImage="/images/resort/pool-garden-2.webp" 
@@ -50,13 +50,13 @@ export default function AboutPage() {
               viewport={{ once: true }}
               className="flex flex-col gap-6"
             >
-              <h2 className="text-4xl md:text-6xl font-bold text-[#f59e0b] leading-tight">
+              <h2 className="text-4xl md:text-6xl font-bold text-[#92400e] leading-tight">
                 The Exotica Agonda
               </h2>
               
               <div className="space-y-6 text-gray-700 leading-relaxed text-lg font-medium">
                 <p>
-                  Nestled in the heart of the serene village of Agonda, Goa, The Exotica Agonda stands as a testament to the exquisite beauty and tranquility of this coastal paradise. This boutique resort offers a sublime retreat for travelers seeking a harmonious blend of modern luxury and natural splendor. Its prime location places it in close proximity to Agonda Beach. <span className="text-[#1e81b0] font-bold">The beach is just a 1-minute walk away,</span> where the soft sands meet the gentle waves of the Arabian Sea, providing guests with a picture-perfect setting for relaxation and rejuvenation.
+                  Nestled in the heart of the serene village of Agonda, Goa, The Exotica Agonda stands as a testament to the exquisite beauty and tranquility of this coastal paradise. This boutique resort offers a sublime retreat for travelers seeking a harmonious blend of modern luxury and natural splendor. Its prime location places it in close proximity to Agonda Beach. <span className="text-[#0b5f86] font-bold">The beach is just a 1-minute walk away,</span> where the soft sands meet the gentle waves of the Arabian Sea, providing guests with a picture-perfect setting for relaxation and rejuvenation.
                 </p>
 
                 <p>
@@ -114,13 +114,13 @@ export default function AboutPage() {
       </section>
 
       {/* Location & Maps */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-[#A0E0EF]">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="flex flex-col gap-10">
               <div>
                 <h2 className="text-4xl font-black text-[#1e293b] mb-6 leading-tight">Where to Find Us</h2>
-                <p className="text-gray-500 font-medium">Located in the most peaceful part of South Goa, Agonda.</p>
+                <p className="text-gray-700 font-medium">Located in the most peaceful part of South Goa, Agonda.</p>
               </div>
 
               <div className="space-y-2">

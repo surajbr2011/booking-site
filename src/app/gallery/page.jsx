@@ -53,7 +53,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <main className="bg-[#f8f9fa]" onKeyDown={handleKeyDown} tabIndex={-1}>
+    <main className="bg-[#A0E0EF]" onKeyDown={handleKeyDown} tabIndex={-1}>
       <Hero 
         title="Gallery" 
         backgroundImage="/images/resort/pool-closeup-1.webp"

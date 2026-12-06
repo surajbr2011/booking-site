@@ -89,11 +89,11 @@ export function BookingWidget() {
 
             {/* Check In Side */}
             <label className="flex-1 flex flex-col relative w-1/2 cursor-pointer">
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-[#f4f7f9]" />
+              <div className="absolute inset-x-0 top-0 h-1/2 bg-[#A0E0EF]" />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-white" />
               <div className="relative z-10 flex flex-col h-full pl-[30px] lg:pl-[44px] justify-center">
                 <div className="h-1/2 flex items-end pb-[4px]">
-                  <span className="text-[#64748b] font-medium text-[13.5px] tracking-wide">Check In</span>
+                  <span className="text-[#334155] font-medium text-[13.5px] tracking-wide">Check In</span>
                 </div>
                 <div className="h-1/2 flex items-start pt-[6px] relative min-h-[30px]">
                   {/* Native input is invisible but covers the area */}
@@ -115,11 +115,11 @@ export function BookingWidget() {
 
             {/* Check Out Side */}
             <label className="flex-1 flex flex-col relative w-1/2 cursor-pointer border-l border-gray-100">
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-[#f4f7f9]" />
+              <div className="absolute inset-x-0 top-0 h-1/2 bg-[#A0E0EF]" />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-white" />
               <div className="relative z-10 flex flex-col h-full pl-[46px] lg:pl-[64px] justify-center">
                 <div className="h-1/2 flex items-end pb-[4px]">
-                  <span className="text-[#64748b] font-medium text-[13.5px] tracking-wide">Check Out</span>
+                  <span className="text-[#334155] font-medium text-[13.5px] tracking-wide">Check Out</span>
                 </div>
                 <div className="h-1/2 flex items-start pt-[6px] relative min-h-[30px]">
                   <input 

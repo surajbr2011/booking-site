@@ -38,7 +38,7 @@ export function Footer() {
   if (isAdmin) return null;
 
   return (
-    <footer className="bg-[#f4f6f7]">
+    <footer className="bg-[#A0E0EF]">
 
       <div className="max-w-[1400px] mx-auto px-6 py-20 flex flex-col lg:flex-row gap-12 lg:gap-8 justify-between">
         

@@ -3,21 +3,36 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
+  --background: #A0E0EF;
   --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-heading), Georgia, serif;
+  }
+}
+
+/* Hero: slow pan-and-zoom ("Ken Burns") on the banner photos */
+@keyframes kb-zoom-in {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.15) translate3d(-2%, -1.5%, 0); }
+}
+@keyframes kb-zoom-out {
+  from { transform: scale(1.15) translate3d(2%, 1.5%, 0); }
+  to   { transform: scale(1) translate3d(0, 0, 0); }
+}
+.kb-in  { animation: kb-zoom-in 8s ease-out forwards; will-change: transform; }
+.kb-out { animation: kb-zoom-out 8s ease-out forwards; will-change: transform; }
+.kb-loop { animation: kb-zoom-in 20s ease-in-out infinite alternate; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-in, .kb-out, .kb-loop { animation: none; }
 }
 
 @layer utilities {

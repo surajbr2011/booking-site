@@ -15,7 +15,7 @@ export function DestinationsSection() {
   };
 
   return (
-    <section className="py-24 bg-[#f8f9fa] overflow-hidden">
+    <section className="py-24 bg-[#A0E0EF] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-8 items-center lg:items-stretch">
           
