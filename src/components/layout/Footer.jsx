@@ -2,40 +2,31 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Instagram, Twitter, Facebook, Youtube, Chrome } from "lucide-react";
 import Image from "next/image";
+import { api } from "@/lib/api";
 
 export function Footer() {
-  const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
   const [enquiry, setEnquiry] = useState("");
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState({ busy: false, msg: "", ok: false });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!enquiry.trim()) return;
-
-    // Create new inquiry object
-    const newInquiry = {
-      id: Date.now(),
-      name: "Anonymous (Footer)",
-      email: "N/A",
-      phone: "N/A",
-      subject: "Quick Footer Enquiry",
-      message: enquiry,
-      status: "Pending",
-      date: new Date().toISOString().split("T")[0],
-    };
-
-    // Save to localStorage
-    const existingInquiries = JSON.parse(localStorage.getItem("inquiries") || "[]");
-    localStorage.setItem("inquiries", JSON.stringify([newInquiry, ...existingInquiries]));
-
-    alert("Message sent successfully!");
-    setEnquiry("");
+    setState({ busy: true, msg: "", ok: false });
+    try {
+      await api("contact", {
+        body: { name: email.split("@")[0] || "Website visitor", email, subject: "Footer enquiry", message: enquiry },
+      });
+      setEnquiry("");
+      setEmail("");
+      setState({ busy: false, msg: "Thanks! We'll reply within 24 hours.", ok: true });
+    } catch (err) {
+      setState({ busy: false, msg: err.message, ok: false });
+    }
   };
 
-  if (isAdmin) return null;
 
   return (
     <footer className="bg-[#A0E0EF]">
@@ -116,20 +107,32 @@ export function Footer() {
           <div className="mt-1 flex flex-col gap-4">
             <p className="text-[15px] text-[#4a5568]">Get Response Within 24hrs.</p>
             <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
-              <input 
-                type="text" 
-                placeholder="Type Here..!" 
-                value={enquiry}
-                onChange={(e) => setEnquiry(e.target.value)}
-                className="w-full px-5 py-3 rounded-full border border-gray-300 bg-white placeholder:italic placeholder:text-gray-300 text-[15px] focus:outline-none focus:border-[#1e81b0] focus:ring-1 focus:ring-[#1e81b0]"
+              <input
+                type="email"
+                placeholder="Your email"
+                aria-label="Your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-5 py-3 rounded-full border border-gray-300 bg-white placeholder:text-gray-400 text-[15px] focus:outline-none focus:border-[#1e81b0] focus:ring-1 focus:ring-[#1e81b0]"
                 required
               />
-              <button 
-                type="submit" 
-                className="w-full bg-[#1e81b0] text-white text-[15px] font-medium py-3 rounded-full hover:bg-[#155a7a] transition-colors focus:outline-none"
+              <input
+                type="text"
+                placeholder="Type your question…"
+                aria-label="Your enquiry"
+                value={enquiry}
+                onChange={(e) => setEnquiry(e.target.value)}
+                className="w-full px-5 py-3 rounded-full border border-gray-300 bg-white placeholder:text-gray-400 text-[15px] focus:outline-none focus:border-[#1e81b0] focus:ring-1 focus:ring-[#1e81b0]"
+                required
+              />
+              <button
+                type="submit"
+                disabled={state.busy}
+                className="w-full bg-[#1e81b0] disabled:opacity-60 text-white text-[15px] font-medium py-3 rounded-full hover:bg-[#155a7a] transition-colors focus:outline-none"
               >
-                Send
+                {state.busy ? "Sending…" : "Send"}
               </button>
+              {state.msg && <p role="status" className={`text-sm ${state.ok ? "text-green-700" : "text-red-700"}`}>{state.msg}</p>}
             </form>
           </div>
         </div>

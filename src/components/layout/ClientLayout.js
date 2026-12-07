@@ -3,18 +3,18 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { usePathname } from "next/navigation";
+import { GuestAuthProvider } from "@/lib/guest-auth-context";
 
 export default function ClientLayout({ children }) {
-  const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
+  const pathname = (usePathname() || "/").replace(/(.)\/$/, "$1");
   const isRoomDetail = pathname?.startsWith("/room/") && pathname !== "/room";
   const isBooking = pathname === "/booking";
 
   return (
-    <>
-      {!isAdmin && !isRoomDetail && !isBooking && <Header />}
+    <GuestAuthProvider>
+      {!isRoomDetail && !isBooking && <Header />}
       <main className="flex-grow">{children}</main>
-      {!isAdmin && <Footer />}
-    </>
+      <Footer />
+    </GuestAuthProvider>
   );
 }

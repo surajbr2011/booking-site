@@ -17,7 +17,7 @@ export default function RoomPage() {
         <div className="text-center mb-10 md:mb-12">
           <h1 className="text-[28px] md:text-[36px] font-bold text-[#1e293b] tracking-tight">Choose Your Room</h1>
           <p className="mt-3 text-[15px] md:text-[16px] text-[#334155] max-w-xl mx-auto">
-            Two room categories, both looking out over our pool. Send us your dates and we&apos;ll confirm availability and rates.
+            Two room categories, both looking out over our pool. Pick your dates, see your price and book instantly online.
           </p>
         </div>
 
