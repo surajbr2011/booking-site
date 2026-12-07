@@ -1,40 +1,50 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect } from "react";
+// Admin session, backed by PHP sessions (/api/admin/*).
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { api } from "@/lib/api";
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [admin, setAdmin] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
-  useEffect(() => {
-    const auth = localStorage.getItem("admin_auth");
-    if (auth === "true") {
-      setIsAuthenticated(true);
+  const refresh = useCallback(async () => {
+    try {
+      const { admin } = await api("admin/me.php");
+      setAdmin(admin);
+    } catch {
+      setAdmin(null);
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   }, []);
 
-  const login = (email, password) => {
-    if (email === "admin@exotica.com" && password === "admin123") {
-      localStorage.setItem("admin_auth", "true");
-      setIsAuthenticated(true);
-      return true;
-    }
-    return false;
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  const login = async (email, password) => {
+    const { admin } = await api("admin/login.php", { body: { email, password } });
+    setAdmin(admin);
+    return admin;
   };
 
-  const logout = () => {
-    localStorage.removeItem("admin_auth");
-    setIsAuthenticated(false);
-    router.push("/admin/login");
+  const logout = async () => {
+    try {
+      await api("admin/logout.php", { method: "POST" });
+    } catch {
+      /* ignore */
+    }
+    setAdmin(null);
+    router.push("/admin/login/");
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ admin, isAuthenticated: !!admin, isLoading, login, logout, refresh }}>
       {children}
     </AuthContext.Provider>
   );

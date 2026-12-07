@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 :root {
+  --font-heading: "Playfair Display";
+  --font-body: "Poppins";
+}
+
+:root {
   --background: #A0E0EF;
   --foreground: #171717;
 }

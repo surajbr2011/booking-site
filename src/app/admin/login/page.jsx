@@ -28,16 +28,13 @@ export default function AdminLoginPage() {
     setIsLoading(true);
     setError("");
 
-    // Use the login function from context for real sync state
-    setTimeout(() => {
-      const success = login(data.email, data.password);
-      if (success) {
-        router.push("/admin/dashboard");
-      } else {
-        setError("Access Denied: Invalid credentials provided.");
-        setIsLoading(false);
-      }
-    }, 1200);
+    try {
+      await login(data.email, data.password);
+      router.push("/admin/dashboard/");
+    } catch (err) {
+      setError(err.message || "Sign-in failed");
+      setIsLoading(false);
+    }
   };
 
   return (

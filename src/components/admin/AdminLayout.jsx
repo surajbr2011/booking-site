@@ -11,10 +11,11 @@ import {
   LogOut, 
   ChevronLeft,
   Settings,
-  UserCircle
+  UserCircle,
+  Users
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const menuItems = [
@@ -22,13 +23,17 @@ const menuItems = [
   { icon: CalendarCheck, label: "Bookings", href: "/admin/bookings" },
   { icon: BedDouble, label: "Rooms", href: "/admin/rooms" },
   { icon: MessageSquare, label: "Inquiries", href: "/admin/inquiries" },
+  { icon: Users, label: "Guests", href: "/admin/guests" },
   { icon: Settings, label: "Settings", href: "/admin/settings" },
 ];
 
 export function AdminLayout({ children }) {
-  const { logout } = useAuth();
-  const pathname = usePathname();
+  const { logout, admin } = useAuth();
+  const pathname = (usePathname() || "").replace(/(.)\/$/, "$1");
   const [isCollapsed, setIsCollapsed] = useState(false);
+  useEffect(() => {
+    if (window.innerWidth < 1024) setIsCollapsed(true);
+  }, []);
 
   return (
     <div className="flex min-h-screen bg-[#f8fafc]">
@@ -77,7 +82,7 @@ export function AdminLayout({ children }) {
                 <UserCircle size={24} />
               </div>
               <div>
-                <p className="text-xs font-black">System Admin</p>
+                <p className="text-xs font-black truncate max-w-[150px]">{admin?.name || "Admin"}</p>
                 <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Administrator</p>
               </div>
             </div>
@@ -106,13 +111,13 @@ export function AdminLayout({ children }) {
           
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
-              <p className="text-xs font-black text-gray-800">Welcome, Admin</p>
+              <p className="text-xs font-black text-gray-800">Welcome, {admin?.name || "Admin"}</p>
               <p className="text-[10px] text-[#1e81b0] font-black uppercase tracking-widest">The Exotica Agonda</p>
             </div>
           </div>
         </header>
 
-        <div className="p-8">
+        <div className="p-4 sm:p-8">
           {children}
         </div>
       </main>

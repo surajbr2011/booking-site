@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 
-export const dynamic = 'force-dynamic';
 
 export default function BookingPage() {
   return (

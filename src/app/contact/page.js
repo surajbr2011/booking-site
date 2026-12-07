@@ -3,7 +3,6 @@ import { Hero } from "@/components/layout/Hero";
 import Image from "next/image";
 import ContactForm from "@/components/contact/ContactForm"; // We will create this
 
-export const dynamic = 'force-dynamic';
 
 export default function ContactPage() {
   return (

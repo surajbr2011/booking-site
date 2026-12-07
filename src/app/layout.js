@@ -1,15 +1,19 @@
-import { Playfair_Display, Poppins } from "next/font/google";
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/playfair-display/900.css";
+import "@fontsource/playfair-display/400-italic.css";
+import "@fontsource/playfair-display/700-italic.css";
+import "@fontsource/poppins/300.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/800.css";
+import "@fontsource/poppins/900.css";
 import ClientLayout from "@/components/layout/ClientLayout";
 import "./globals.css";
 
-// Headings: Playfair Display (elegant serif, matches the logo). Body: Poppins.
-const heading = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-heading", display: "swap" });
-const body = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-body",
-  display: "swap",
-});
+// Fonts are self-hosted (no Google Fonts call). Headings: Playfair Display. Body: Poppins.
 
 export const metadata = {
   title: {
@@ -59,7 +63,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} scroll-smooth`}>
+    <html lang="en" className="scroll-smooth">
       <head>
         <script
           type="application/ld+json"

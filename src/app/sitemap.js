@@ -1,19 +1,13 @@
+import { rooms } from "@/lib/rooms";
+
+export const dynamic = "force-static";
+
 export default function sitemap() {
   const baseUrl = "https://exoticaagonda.com";
-  
-  const routes = [
-    "",
-    "/about",
-    "/rooms",
-    "/contact",
-    "/gallery",
-    "/attractions"
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
-    changeFrequency: 'monthly',
+  const routes = ["", "/about", "/room", ...rooms.map((r) => `/room/${r.id}`), "/gallery", "/attraction", "/contact", "/booking"];
+  return routes.map((route) => ({
+    url: `${baseUrl}${route}/`.replace(/\/\/$/, "/"),
+    changeFrequency: "monthly",
     priority: route === "" ? 1 : 0.8,
   }));
-
-  return routes;
 }

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import { api } from "@/lib/api";
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -19,6 +20,7 @@ export default function ContactForm() {
     phone: "",
     email: "",
     interest: defaultInterest,
+    website: "",
   });
   const [phoneError, setPhoneError] = useState(false);
 
@@ -40,34 +42,32 @@ export default function ContactForm() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const [status, setStatus] = useState({ busy: false, ok: false, error: "" });
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const phoneRegex = /^[+]?[\d\s\-().]{7,15}$/;
+    const phoneRegex = /^[+]?[\d\s\-().]{7,20}$/;
     if (!phoneRegex.test(formData.phone)) {
       setPhoneError(true);
       return;
     }
-    const newInquiry = {
-      id: Date.now(),
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      subject: "New Website Inquiry",
-      message: formData.interest,
-      status: "Pending",
-      date: new Date().toISOString().split("T")[0],
-    };
-
-    const existingInquiries = JSON.parse(localStorage.getItem("inquiries") || "[]");
-    localStorage.setItem("inquiries", JSON.stringify([newInquiry, ...existingInquiries]));
-
-    alert("Message sent successfully!");
-    setFormData({
-      name: "",
-      phone: "",
-      email: "",
-      interest: "",
-    });
+    setStatus({ busy: true, ok: false, error: "" });
+    try {
+      await api("contact.php", {
+        body: {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          subject: roomName ? `Enquiry: ${roomName}` : "Website enquiry",
+          message: formData.interest || "(No message)",
+          website: formData.website,
+        },
+      });
+      setStatus({ busy: false, ok: true, error: "" });
+      setFormData({ name: "", phone: "", email: "", interest: "", website: "" });
+    } catch (err) {
+      setStatus({ busy: false, ok: false, error: err.message });
+    }
   };
 
   return (
@@ -121,11 +121,12 @@ export default function ContactForm() {
 
         <div className="border-b border-white/40 pb-3 mb-5">
           <label className="block text-[13.5px] font-medium opacity-90 mb-1">
-            Whats your email?
+            What&apos;s your email?*
           </label>
           <input
             type="email"
             name="email"
+            required
             value={formData.email}
             onChange={handleChange}
             className="w-full bg-transparent focus:outline-none text-white placeholder:text-white/40 text-[15px]"
@@ -145,11 +146,15 @@ export default function ContactForm() {
           />
         </div>
 
+        <input type="text" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+        {status.ok && <p role="status" className="mb-4 text-sm font-semibold bg-white/15 rounded-2xl p-3">Thank you — your message has reached the resort. We reply within 24 hours.</p>}
+        {status.error && <p role="alert" className="mb-4 text-sm font-semibold bg-red-500/30 rounded-2xl p-3">{status.error}</p>}
         <button
           type="submit"
-          className="w-full bg-white text-gray-800 font-semibold py-4 rounded-full hover:shadow-xl hover:-translate-y-0.5 transition-all text-[16px] tracking-wide"
+          disabled={status.busy}
+          className="w-full disabled:opacity-60 bg-white text-gray-800 font-semibold py-4 rounded-full hover:shadow-xl hover:-translate-y-0.5 transition-all text-[16px] tracking-wide"
         >
-          Submit
+          {status.busy ? "Sending…" : "Submit"}
         </button>
       </form>
     </div>
