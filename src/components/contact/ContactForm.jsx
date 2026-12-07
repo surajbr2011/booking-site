@@ -8,12 +8,18 @@ export default function ContactForm() {
   const searchParams = useSearchParams();
   const roomName = searchParams.get("room");
   const inquiryType = searchParams.get("type"); // "book" | "inquire" | null
+  const service = searchParams.get("service"); // e.g. "water sports", "a taxi"
+
+  const SERVICE_TEXT = {
+    "water-sports": "I'd like to book water sports. Preferred date, activity and number of people: ",
+    taxi: "I'd like to book a taxi. Pickup place, drop place, date/time and number of people: ",
+  };
 
   const defaultInterest = roomName
     ? inquiryType === "book"
       ? `I'd like to book the ${roomName}`
       : `I'd like to inquire about the ${roomName}`
-    : "";
+    : SERVICE_TEXT[service] || "";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -31,8 +37,10 @@ export default function ContactForm() {
         ? `I'd like to book the ${roomName}`
         : `I'd like to inquire about the ${roomName}`;
       setFormData(prev => ({ ...prev, interest }));
+    } else if (SERVICE_TEXT[service]) {
+      setFormData(prev => ({ ...prev, interest: SERVICE_TEXT[service] }));
     }
-  }, [roomName, inquiryType]);
+  }, [roomName, inquiryType, service]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -58,7 +66,7 @@ export default function ContactForm() {
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
-          subject: roomName ? `Enquiry: ${roomName}` : "Website enquiry",
+          subject: roomName ? `Enquiry: ${roomName}` : service === "taxi" ? "Taxi booking request" : service === "water-sports" ? "Water sports request" : "Website enquiry",
           message: formData.interest || "(No message)",
           website: formData.website,
         },
