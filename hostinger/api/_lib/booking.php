@@ -3,6 +3,24 @@ declare(strict_types=1);
 
 const MAX_NIGHTS = 30;
 
+/**
+ * Room data: name from the database, rate/units/guests/open from config.php ('rooms').
+ * With $lock the room row is locked (FOR UPDATE) so two guests can't take the last unit.
+ */
+function get_room(int $id, bool $lock = false): ?array {
+    $row = q('SELECT id, name FROM rooms WHERE id = ?' . ($lock ? ' FOR UPDATE' : ''), [$id])->fetch();
+    if (!$row) return null;
+    $c = (cfg('rooms', [])[$id] ?? []);
+    return [
+        'id' => (int) $row['id'],
+        'name' => $row['name'],
+        'rate_per_night' => (float) ($c['rate'] ?? 0),
+        'units' => (int) ($c['units'] ?? 1),
+        'max_guests' => (int) ($c['max_guests'] ?? 3),
+        'active' => (bool) ($c['open'] ?? true),
+    ];
+}
+
 /** Validate dates/guests and price a stay. Does not check availability. */
 function build_quote(array $in): array {
     $roomId = int_in($in, 'room_id', 1, 1000000);
@@ -18,7 +36,7 @@ function build_quote(array $in): array {
     if ($nights < 1) fail('Check-out must be after check-in');
     if ($nights > MAX_NIGHTS) fail('For stays longer than ' . MAX_NIGHTS . ' nights please contact us');
 
-    $room = q('SELECT * FROM rooms WHERE id = ?', [$roomId])->fetch();
+    $room = get_room($roomId);
     if (!$room || !$room['active']) fail('This room is not available for booking', 404);
     if ($adults + $children > (int) $room['max_guests']) {
         fail('This room fits up to ' . $room['max_guests'] . ' guests');
@@ -161,19 +179,19 @@ function mark_paid(string $orderId, string $paymentId, int $amountPaise = -1): ?
         if ($amountPaise >= 0 && $amountPaise !== (int) round((float) $b['total'] * 100)) {
             error_log("[exotica-api] amount mismatch for {$b['reference']}: got $amountPaise");
             q("UPDATE bookings SET payment_status='paid', razorpay_payment_id=?, paid_at=NOW(), status='conflict',
-                admin_note=CONCAT(COALESCE(admin_note,''), 'Paid amount did not match booking total. ') WHERE id=?",
+                note=CONCAT(COALESCE(note,''), 'Paid amount did not match booking total. ') WHERE id=?",
                 [$paymentId, $b['id']]);
             $pdo->commit();
             return booking_by('id', $b['id']);
         }
-        $room = q('SELECT * FROM rooms WHERE id = ? FOR UPDATE', [$b['room_id']])->fetch();
+        $room = get_room((int) $b['room_id'], true);
         $stillFree = in_array($b['status'], ['pending', 'expired'], true)
             && is_available($room, $b['check_in'], $b['check_out'], (int) $b['id']);
         // A pending booking with a live hold is already counted; excluding itself, it must fit.
         $newStatus = $stillFree ? 'confirmed' : 'conflict';
-        $note = $stillFree ? null : 'Payment received after hold expired and the room was taken — refund or move guest. ';
+        $note = $stillFree ? null : 'Payment received after hold expired and the room was taken — refund from the Razorpay dashboard or move the guest. ';
         q("UPDATE bookings SET payment_status='paid', razorpay_payment_id=?, paid_at=NOW(), status=?,
-            admin_note = CASE WHEN ? IS NULL THEN admin_note ELSE CONCAT(COALESCE(admin_note,''), ?) END
+            note = CASE WHEN ? IS NULL THEN note ELSE CONCAT(COALESCE(note,''), ?) END
            WHERE id = ?", [$paymentId, $newStatus, $note, $note, $b['id']]);
         $pdo->commit();
     } catch (Throwable $e) {
@@ -201,8 +219,8 @@ function notify_paid(array $b): void {
             . implode("\n", $lines) . "\n\nWe look forward to welcoming you.\n\n$name\n" . cfg('site_url'));
     }
     $flag = $b['status'] === 'confirmed' ? 'NEW BOOKING' : 'ACTION NEEDED (' . strtoupper($b['status']) . ')';
-    send_mail((string) cfg('admin_email'), "[$flag] {$b['reference']} — {$b['guest_name']}",
+    send_mail((string) cfg('resort_email'), "[$flag] {$b['reference']} — {$b['guest_name']}",
         implode("\n", $lines) . "\n\nGuest: {$b['guest_name']} / {$b['guest_email']} / {$b['guest_phone']}\n"
         . "Requests: " . ($b['special_requests'] ?: '-') . "\nRazorpay payment: {$b['razorpay_payment_id']}\n"
-        . ($b['admin_note'] ? "Note: {$b['admin_note']}\n" : ''));
+        . ($b['note'] ? "Note: {$b['note']}\n" : ''));
 }

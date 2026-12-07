@@ -14,6 +14,6 @@ $recent = (int) q('SELECT COUNT(*) FROM contact_messages WHERE ip = ? AND create
 if ($recent >= 5) fail('Too many messages. Please try again later.', 429);
 q('INSERT INTO contact_messages (name, email, phone, subject, message, ip) VALUES (?,?,?,?,?,?)',
   [$name, $email, $phone ?: null, $subject ?: null, $message, client_ip()]);
-send_mail((string) cfg('admin_email'), 'Website enquiry: ' . ($subject ?: $name),
+send_mail((string) cfg('resort_email'), 'Website enquiry: ' . ($subject ?: $name),
   "From: $name <$email>" . ($phone ? " / $phone" : '') . "\n\n$message");
 json_out(['ok' => true]);

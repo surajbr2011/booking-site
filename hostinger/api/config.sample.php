@@ -17,20 +17,23 @@ return [
     // Razorpay Dashboard → Webhooks → secret you choose for /api/payments/webhook.php
     'razorpay_webhook_secret' => 'CHANGE_ME',
 
+    // Rooms: nightly rate in INR (0 = online booking closed), how many rooms of this
+    // type you have, max guests per room, and whether online booking is open.
+    'rooms' => [
+        1 => ['rate' => 0, 'units' => 1, 'max_guests' => 3, 'open' => true], // Deluxe Garden & Pool View Room
+        2 => ['rate' => 0, 'units' => 1, 'max_guests' => 3, 'open' => true], // Superior King Room with Pool View
+    ],
+
     // Tax added on top of the room rate, in percent (e.g. 12 for 12% GST). 0 = none.
     'tax_percent' => 0,
 
     // Minutes a room is held while the guest pays.
     'hold_minutes' => 15,
 
-    // Booking/enquiry notifications
-    'admin_email' => 'info@exoticaagonda.com',
+    // Booking and enquiry emails go here
+    'resort_email' => 'info@exoticaagonda.com',
     'mail_from'   => 'no-reply@exoticaagonda.com',
     'resort_name' => 'Exotica Agonda',
-
-    // One-time token for /api/setup.php (creates the first admin). Use a long random string,
-    // then delete setup.php from the server after the admin is created.
-    'setup_token' => 'CHANGE_ME_TO_A_LONG_RANDOM_STRING',
 
     // Leave false on the live site.
     'debug' => false,

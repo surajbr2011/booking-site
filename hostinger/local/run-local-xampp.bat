@@ -23,7 +23,7 @@ echo  2. Then press any key here.
 pause >nul
 
 echo.
-echo [1/4] Copying website to %XAMPP%\htdocs ...
+echo [1/3] Copying website to %XAMPP%\htdocs ...
 if not exist "%XAMPP%\htdocs_original" (
   robocopy "%XAMPP%\htdocs" "%XAMPP%\htdocs_original" /E /NFL /NDL /NJH /NJS >nul
   echo       Original htdocs backed up to %XAMPP%\htdocs_original
@@ -37,22 +37,16 @@ if exist "%TEMP%\exotica-config.php" (
   copy /y "hostinger\local\config.local.php" "%XAMPP%\htdocs\api\config.php" >nul
 )
 
-echo [2/4] Creating database exotica_local ...
+echo [2/3] Creating database exotica_local ...
 "%XAMPP%\mysql\bin\mysql.exe" -u root -e "CREATE DATABASE IF NOT EXISTS exotica_local CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 if errorlevel 1 ( echo [!] MySQL is not running. Start it in XAMPP and run again. & pause & exit /b 1 )
 "%XAMPP%\mysql\bin\mysql.exe" -u root exotica_local < "hostinger\database\schema.sql"
 
-echo [3/4] Admin account for http://localhost/admin/login/
-set /p "ADMIN_EMAIL=      Admin email: "
-set /p "ADMIN_PASS=      Admin password (min 10 chars): "
-"%XAMPP%\php\php.exe" "hostinger\local\create-admin.php" "%XAMPP%\htdocs\api\config.php" "%ADMIN_EMAIL%" "%ADMIN_PASS%" "Admin"
-set "ADMIN_PASS="
-
-echo [4/4] Opening http://localhost/ ...
+echo [3/3] Opening http://localhost/ ...
 start "" "http://localhost/"
 echo.
 echo  Website : http://localhost/
-echo  Admin   : http://localhost/admin/login/   (set room rates under Rooms before booking)
+echo  Rates   : set room rates in %XAMPP%\htdocs\api\config.php  ('rooms' section) before booking
 echo  Payments: put Razorpay TEST keys in %XAMPP%\htdocs\api\config.php
 echo  To restore XAMPP's own start page later, copy %XAMPP%\htdocs_original back.
 pause

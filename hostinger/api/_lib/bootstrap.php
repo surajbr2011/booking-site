@@ -179,18 +179,6 @@ function require_user(): array {
     if (!$u) fail('Please sign in', 401);
     return $u;
 }
-function current_admin(): ?array {
-    start_session();
-    if (empty($_SESSION['admin_id'])) return null;
-    $a = q('SELECT id, name, email, last_login_at FROM admins WHERE id = ?', [$_SESSION['admin_id']])->fetch();
-    return $a ?: null;
-}
-function require_admin(): array {
-    $a = current_admin();
-    if (!$a) fail('Admin sign-in required', 401);
-    return $a;
-}
-
 /* ---------- login rate limiting ---------- */
 
 function throttle_check(string $scope, string $identifier): void {
@@ -216,7 +204,7 @@ function send_mail(string $to, string $subject, string $text): bool {
     $name = (string) cfg('resort_name', 'Exotica Agonda');
     $headers = [
         'From: ' . mb_encode_mimeheader($name) . ' <' . $from . '>',
-        'Reply-To: ' . cfg('admin_email'),
+        'Reply-To: ' . cfg('resort_email'),
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
     ];

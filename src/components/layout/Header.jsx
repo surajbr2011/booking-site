@@ -20,7 +20,6 @@ const NAV = [
 
 export function Header() {
   const pathname = (usePathname() || "/").replace(/(.)\/$/, "$1");
-  const isAdmin = pathname?.startsWith("/admin");
   const { user, logout } = useGuestAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -49,7 +48,6 @@ export function Header() {
     };
   }, [isOpen]);
 
-  if (isAdmin) return null;
 
   const solid = scrolled && !isOpen;
   const darkText = solid || isLightPage;

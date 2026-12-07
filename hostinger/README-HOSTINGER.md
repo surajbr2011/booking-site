@@ -4,11 +4,10 @@ Static website (HTML/JS from Next.js) + PHP 8 API + MySQL. Guests book and pay o
 
 ```
 public_html/
-├── index.html, booking/, room/, admin/, login/, account/ …   ← website
+├── index.html, booking/, room/, login/, account/ …           ← website
 ├── _next/, images/, videos/                                  ← assets
 ├── api/                                                      ← PHP API
 │   ├── config.sample.php   → copy to config.php and fill in
-│   ├── setup.php           → run once, then DELETE
 │   └── …
 └── .htaccess
 database/schema.sql                                           ← import into MySQL
@@ -29,10 +28,10 @@ database/schema.sql                                           ← import into My
 2. Edit `config.php`:
    - `db_name`, `db_user`, `db_pass` — from step 2 (`db_host` stays `localhost`).
    - `site_url` — e.g. `https://www.exoticaagonda.com` (no trailing slash).
-   - `admin_email` — where booking and enquiry alerts go.
+   - `rooms` — for each room: nightly `rate` in ₹ (0 keeps online booking closed), `units` (how many rooms of that type you have), `max_guests`, `open`.
+   - `resort_email` — where booking and enquiry emails go.
    - `mail_from` — an address on your domain, e.g. `no-reply@exoticaagonda.com` (create it under **Emails** so mail is delivered).
    - `tax_percent` — e.g. `12` if you charge 12% GST on top of the room rate; `0` if rates already include tax.
-   - `setup_token` — any long random string (30+ characters).
 
 ## 4. Razorpay
 1. Razorpay Dashboard → **Account & Settings → API Keys** → generate keys. Start in **Test mode** (`rzp_test_…`).
@@ -43,31 +42,23 @@ database/schema.sql                                           ← import into My
    - Events: `payment.captured`, `order.paid`, `payment.failed`
 4. Make a test booking with Razorpay's test card/UPI. When it works, switch to **Live** keys in `config.php` and add the webhook again in Live mode.
 
-## 5. Create the admin account
-Run once from any computer (replace the values):
-
-```bash
-curl -X POST https://YOUR-DOMAIN/api/setup.php \
-  -H "Origin: https://YOUR-DOMAIN" -H "Content-Type: application/json" \
-  -d '{"token":"YOUR_SETUP_TOKEN","name":"Resort Admin","email":"you@example.com","password":"A-strong-password-10+"}'
-```
-
-Then **delete `public_html/api/setup.php`**.
-
-## 6. SSL and go live
+## 5. SSL and go live
 1. hPanel → **Security → SSL** → install the free SSL. The `.htaccess` forces HTTPS.
-2. Sign in at `https://YOUR-DOMAIN/admin/login/` → **Rooms** → set the nightly rate and number of rooms for each category. A room with rate 0 cannot be booked.
-3. Make one real low-value test booking, then refund it from Razorpay and mark it refunded in **Admin → Bookings**.
+2. Make one real low-value test booking, then refund it from the Razorpay dashboard.
 
 ## How booking works
 - Guest picks dates/room → price is calculated on the server (rates from the database, tax from config).
 - On “Pay”, the room is **held for 15 minutes** and a Razorpay order is created. Two guests can never pay for the same last room: availability is checked inside a locked database transaction.
-- After payment, the signature is verified on the server and the booking becomes **confirmed**; the guest and `admin_email` get an email. The webhook confirms it too if the guest closes the browser early.
-- If a payment arrives after the hold expired and someone else took the room, the booking is marked **needs action** on the dashboard — refund it in Razorpay or move the guest.
+- After payment, the signature is verified on the server and the booking becomes **confirmed**; the guest and `resort_email` get an email. The webhook confirms it too if the guest closes the browser early.
+- If a payment arrives after the hold expired and someone else took the room, the resort gets an **ACTION NEEDED** email — refund it in Razorpay or move the guest.
 - Guests can create an account (**Sign in** in the header) to see all bookings, or look one up with reference + email.
 
-## Admin panel (`/admin/`)
-Dashboard (arrivals, departures, revenue), Bookings (search, filter, detail, cancel, mark refunded, notes), Rooms (rates, number of rooms, open/close booking), Inquiries (contact form messages), Guests, Settings (change password).
+## Where to see bookings
+- **Email**: every confirmed booking and enquiry is emailed to `resort_email`.
+- **Razorpay dashboard**: all payments, with the booking reference in the notes; refunds are made here.
+- **phpMyAdmin**: tables `bookings` (status `confirmed` = paid and booked), `contact_messages`, `users`.
+- To cancel a booking: refund in Razorpay, then in phpMyAdmin set its `status` to `cancelled` (this frees the dates).
+- To close dates (e.g. maintenance): set `open => false` for the room in `config.php`, or add a booking row with status `confirmed` for those dates.
 
 ## Security notes
 - `config.php` holds secrets: it is blocked from the web by `.htaccess` and is never in git.

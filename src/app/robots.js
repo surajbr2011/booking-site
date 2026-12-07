@@ -5,7 +5,7 @@ export default function robots() {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/api/', '/account/', '/login/'],
+      disallow: ['/api/', '/account/', '/login/'],
     },
     sitemap: 'https://exoticaagonda.com/sitemap.xml',
   }

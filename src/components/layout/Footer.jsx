@@ -2,14 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Instagram, Twitter, Facebook, Youtube, Chrome } from "lucide-react";
 import Image from "next/image";
 import { api } from "@/lib/api";
 
 export function Footer() {
-  const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
   const [enquiry, setEnquiry] = useState("");
   const [email, setEmail] = useState("");
   const [state, setState] = useState({ busy: false, msg: "", ok: false });
@@ -30,7 +27,6 @@ export function Footer() {
     }
   };
 
-  if (isAdmin) return null;
 
   return (
     <footer className="bg-[#A0E0EF]">

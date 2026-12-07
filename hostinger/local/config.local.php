@@ -13,13 +13,19 @@ return [
     'razorpay_key_secret'     => 'CHANGE_ME',
     'razorpay_webhook_secret' => 'not-used-locally',
 
+    // Rooms: nightly rate in INR (0 = online booking closed), how many rooms of this
+    // type you have, max guests per room, and whether online booking is open.
+    'rooms' => [
+        1 => ['rate' => 0, 'units' => 1, 'max_guests' => 3, 'open' => true], // Deluxe Garden & Pool View Room
+        2 => ['rate' => 0, 'units' => 1, 'max_guests' => 3, 'open' => true], // Superior King Room with Pool View
+    ],
+
     'tax_percent'  => 0,
     'hold_minutes' => 15,
 
-    'admin_email' => 'admin@localhost',
+    'resort_email' => 'resort@localhost',
     'mail_from'   => 'no-reply@localhost',
     'resort_name' => 'Exotica Agonda',
 
-    'setup_token' => '',   // not used locally; the .bat creates the admin directly
     'debug'       => true,
 ];

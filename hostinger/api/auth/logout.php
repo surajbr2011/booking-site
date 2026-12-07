@@ -1,8 +1,8 @@
 <?php
-// POST /api/auth/logout.php — signs the guest out (keeps an admin session if any).
+// POST /api/auth/logout.php
 require dirname(__DIR__) . '/_lib/bootstrap.php';
 require_method('POST');
 start_session();
-unset($_SESSION['user_id']);
+$_SESSION = [];
 session_regenerate_id(true);
 json_out(['ok' => true]);

@@ -22,7 +22,7 @@ $hold = (int) cfg('hold_minutes', 15);
 $pdo->beginTransaction();
 try {
     // Lock the room row so two guests cannot grab the last unit at the same time.
-    $room = q('SELECT * FROM rooms WHERE id = ? FOR UPDATE', [$quote['room_id']])->fetch();
+    $room = get_room($quote['room_id'], true);
     if (!is_available($room, $quote['check_in'], $quote['check_out'])) {
         $pdo->rollBack();
         fail('Sorry, this room is no longer available for those dates. Please choose other dates.', 409);
