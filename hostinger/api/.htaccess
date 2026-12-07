@@ -1,6 +1,0 @@
-# Block direct access to config and library files
-<FilesMatch "^(config\.php|config\.sample\.php)$">
-  Require all denied
-</FilesMatch>
-RedirectMatch 403 ^/api/_lib/
-Options -Indexes

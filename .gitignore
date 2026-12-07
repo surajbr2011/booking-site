@@ -67,6 +67,4 @@ next-env.d.ts
 
 # Editor
 .vscode-test
-# Hostinger secrets
-hostinger/api/config.php
-/dist
+.netlify

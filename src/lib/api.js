@@ -1,4 +1,4 @@
-// Thin client for the PHP API that sits next to the static site (public_html/api).
+// Thin client for the booking API (Netlify Function at /api/*).
 const BASE = (process.env.NEXT_PUBLIC_API_BASE || "/api").replace(/\/$/, "");
 
 export class ApiError extends Error {

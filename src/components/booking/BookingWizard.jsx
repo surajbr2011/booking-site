@@ -96,7 +96,7 @@ export function BookingWizard() {
   function releaseHold() {
     const p = pending.current;
     pending.current = null;
-    if (p) api("bookings/release.php", { body: { order_id: p.razorpay.order_id } }).catch(() => {});
+    if (p) api("bookings/release", { body: { order_id: p.razorpay.order_id } }).catch(() => {});
   }
 
   const nights = useMemo(() => {
@@ -113,7 +113,7 @@ export function BookingWizard() {
       setBusy(true);
       try {
         const v = getValues();
-        const res = await api("quote.php", {
+        const res = await api("quote", {
           body: { room_id: Number(v.roomId), check_in: v.checkIn, check_out: v.checkOut, adults: Number(v.adults), children: Number(v.children) },
         });
         if (!res.available) {
@@ -141,7 +141,7 @@ export function BookingWizard() {
     const v = getValues();
     let p = pending.current;
     if (!p || Date.now() > p.expiresAt) {
-      const res = await api("bookings/create.php", {
+      const res = await api("bookings/create", {
         body: {
           room_id: Number(v.roomId),
           check_in: v.checkIn,
@@ -172,7 +172,7 @@ export function BookingWizard() {
         theme: { color: "#1e81b0" },
         handler: async (resp) => {
           try {
-            const { booking } = await api("bookings/verify.php", { body: resp });
+            const { booking } = await api("bookings/verify", { body: resp });
             pending.current = null;
             resolve(booking);
           } catch (e) {

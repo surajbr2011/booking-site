@@ -45,7 +45,7 @@ function Lookup() {
     e.preventDefault();
     setBusy(true); setError(""); setFound(null);
     try {
-      const { booking } = await api("bookings/lookup.php", { body: { reference: ref.trim(), email: email.trim() } });
+      const { booking } = await api("bookings/lookup", { body: { reference: ref.trim(), email: email.trim() } });
       setFound(booking);
     } catch (err) {
       setError(err.message);
@@ -76,7 +76,7 @@ export default function AccountPage() {
 
   useEffect(() => {
     if (!user) return;
-    api("bookings/mine.php").then((d) => setBookings(d.bookings)).catch((e) => setError(e.message));
+    api("bookings/mine").then((d) => setBookings(d.bookings)).catch((e) => setError(e.message));
   }, [user]);
 
   return (

@@ -53,7 +53,7 @@ export default function ContactForm() {
     }
     setStatus({ busy: true, ok: false, error: "" });
     try {
-      await api("contact.php", {
+      await api("contact", {
         body: {
           name: formData.name,
           email: formData.email,

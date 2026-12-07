@@ -16,7 +16,7 @@ export function Footer() {
     if (!enquiry.trim()) return;
     setState({ busy: true, msg: "", ok: false });
     try {
-      await api("contact.php", {
+      await api("contact", {
         body: { name: email.split("@")[0] || "Website visitor", email, subject: "Footer enquiry", message: enquiry },
       });
       setEnquiry("");
