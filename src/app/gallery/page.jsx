@@ -6,38 +6,51 @@ const TourSection = dynamic(() => import("@/components/layout/TourSection").then
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
-import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ZoomIn, Sun, Moon } from "lucide-react";
 
+// view: "day" | "night"; w/h keep the photo's real shape in the masonry grid
+const L = { w: 1616, h: 1080 };
 const galleryImages = [
-  { id: 1, src: "/images/resort/pool-cottages-hero.webp", title: "Pool & Garden Cottages", category: "Pool" },
-  { id: 2, src: "/images/resort/pool-garden-1.webp", title: "Poolside Garden", category: "Pool" },
-  { id: 3, src: "/images/resort/pool-closeup-1.webp", title: "Swimming Pool", category: "Pool" },
-  { id: 4, src: "/images/resort/pool-closeup-2.webp", title: "Pool & Jacuzzi", category: "Pool" },
-  { id: 5, src: "/images/resort/pool-garden-2.webp", title: "Raised Pool Deck", category: "Pool" },
-  { id: 6, src: "/images/resort/deluxe-room-1.webp", title: "Deluxe Room", category: "Rooms" },
-  { id: 7, src: "/images/resort/deluxe-room-2.webp", title: "Four-Poster Bed", category: "Rooms" },
-  { id: 8, src: "/images/resort/cottage-room-1.webp", title: "Garden Cottage", category: "Rooms" },
-  { id: 9, src: "/images/resort/cottage-room-2.webp", title: "Cottage Bedroom", category: "Rooms" },
-  { id: 10, src: "/images/resort/cottage-room-3.webp", title: "Cottage Room", category: "Rooms" },
-  { id: 11, src: "/images/resort/cottage-room-4.webp", title: "Work Desk & Tea Station", category: "Interior" },
-  { id: 12, src: "/images/resort/cottage-room-5.webp", title: "Wardrobe & Dressing Area", category: "Interior" },
-  { id: 13, src: "/images/resort/cottage-room-mirror.webp", title: "Cottage Interior", category: "Interior" },
-  { id: 14, src: "/images/resort/bathroom-vanity-1.webp", title: "Bathroom Vanity", category: "Interior" },
-  { id: 15, src: "/images/resort/decor-sailboat.webp", title: "Coastal Decor", category: "Interior" },
-  { id: 16, src: "/images/resort/cottage-verandah-1.webp", title: "Cottage Verandah", category: "Exterior" },
-  { id: 17, src: "/images/resort/cottage-verandah-swing.webp", title: "Cane Swing", category: "Exterior" },
-  { id: 18, src: "/images/resort/cottage-verandah-2.webp", title: "Private Sit-out", category: "Exterior" },
+  { id: 1, src: "/images/resort/pool-cottages-hero.webp", title: "Pool & Garden Cottages", category: "Pool", view: "day", ...L },
+  { id: 2, src: "/images/resort/pool-garden-1.webp", title: "Poolside Garden", category: "Pool", view: "day", ...L },
+  { id: 3, src: "/images/resort/pool-closeup-1.webp", title: "Swimming Pool", category: "Pool", view: "day", ...L },
+  { id: 4, src: "/images/resort/pool-closeup-2.webp", title: "Pool & Jacuzzi", category: "Pool", view: "day", ...L },
+  { id: 5, src: "/images/resort/pool-garden-2.webp", title: "Raised Pool Deck", category: "Pool", view: "day", ...L },
+  { id: 6, src: "/images/resort/deluxe-room-1.webp", title: "Deluxe Room", category: "Rooms", view: "day", ...L },
+  { id: 7, src: "/images/resort/deluxe-room-2.webp", title: "Four-Poster Bed", category: "Rooms", view: "day", ...L },
+  { id: 8, src: "/images/resort/cottage-room-1.webp", title: "Garden Cottage", category: "Rooms", view: "day", ...L },
+  { id: 9, src: "/images/resort/cottage-room-2.webp", title: "Cottage Bedroom", category: "Rooms", view: "day", ...L },
+  { id: 10, src: "/images/resort/cottage-room-3.webp", title: "Cottage Room", category: "Rooms", view: "day", ...L },
+  { id: 11, src: "/images/resort/cottage-room-4.webp", title: "Work Desk & Tea Station", category: "Interior", view: "day", ...L },
+  { id: 12, src: "/images/resort/cottage-room-5.webp", title: "Wardrobe & Dressing Area", category: "Interior", view: "day", ...L },
+  { id: 13, src: "/images/resort/cottage-room-mirror.webp", title: "Cottage Interior", category: "Interior", view: "day", ...L },
+  { id: 14, src: "/images/resort/bathroom-vanity-1.webp", title: "Bathroom Vanity", category: "Interior", view: "day", ...L },
+  { id: 15, src: "/images/resort/decor-sailboat.webp", title: "Coastal Decor", category: "Interior", view: "day", ...L },
+  { id: 16, src: "/images/resort/cottage-verandah-1.webp", title: "Cottage Verandah", category: "Exterior", view: "day", ...L },
+  { id: 17, src: "/images/resort/cottage-verandah-swing.webp", title: "Cane Swing", category: "Exterior", view: "day", ...L },
+  { id: 18, src: "/images/resort/cottage-verandah-2.webp", title: "Private Sit-out", category: "Exterior", view: "day", ...L },
+
+  { id: 19, src: "/images/resort/night-pool-mango-tree.webp", title: "Pool Under the Lights", category: "Pool", view: "night", w: 1600, h: 1200 },
+  { id: 20, src: "/images/resort/night-cottage-walkway.webp", title: "Cottage Walkway", category: "Exterior", view: "night", w: 1200, h: 1600 },
+  { id: 21, src: "/images/resort/night-restaurant-deck.webp", title: "Restaurant Deck", category: "Dining", view: "night", w: 1200, h: 1600 },
+  { id: 22, src: "/images/resort/night-courtyard-cottages.webp", title: "Garden Courtyard", category: "Exterior", view: "night", w: 1600, h: 1200 },
+  { id: 23, src: "/images/resort/night-garden-path.webp", title: "Garden Path to Reception", category: "Exterior", view: "night", w: 1200, h: 1600 },
+  { id: 24, src: "/images/resort/night-pool-deck.webp", title: "Raised Pool Deck", category: "Pool", view: "night", w: 1600, h: 1200 },
+  { id: 25, src: "/images/resort/night-cottage-garden.webp", title: "Cottages & Palms", category: "Exterior", view: "night", w: 1200, h: 1600 },
+  { id: 26, src: "/images/resort/night-palm-uplights.webp", title: "Lit Palm Grove", category: "Garden", view: "night", w: 1200, h: 1600 },
+  { id: 27, src: "/images/resort/night-restaurant-entrance.webp", title: "Reception & Restaurant", category: "Dining", view: "night", w: 1200, h: 1600 },
 ];
 
-const CATEGORIES = ["All", "Pool", "Rooms", "Interior", "Exterior"];
+const VIEWS = [
+  { id: "day", label: "Day View", icon: Sun },
+  { id: "night", label: "Night View", icon: Moon },
+];
 
 export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [view, setView] = useState("day");
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
-  const filtered = activeCategory === "All"
-    ? galleryImages
-    : galleryImages.filter((img) => img.category === activeCategory);
+  const filtered = galleryImages.filter((img) => img.view === view);
 
   const openLightbox = (idx) => setLightboxIndex(idx);
   const closeLightbox = () => setLightboxIndex(null);
@@ -63,51 +76,66 @@ export default function GalleryPage() {
       <section className="py-20 px-6 max-w-6xl mx-auto">
 
 
-        {/* Gallery Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-12 gap-5">
-          <AnimatePresence>
-            {filtered.slice(0, 5).map((img, idx) => {
-              // Custom span logic to match the 5-image masonry layout precisely.
-              // Top row: 2 images (one larger, one smaller)
-              // Bottom row: 3 images (equal size or approx)
-              let colSpanClass = "md:col-span-4";
-              if (idx === 0) colSpanClass = "md:col-span-7 h-64 md:h-[400px]";
-              else if (idx === 1) colSpanClass = "md:col-span-5 h-64 md:h-[400px]";
-              else if (idx === 2 || idx === 3 || idx === 4) colSpanClass = "md:col-span-4 h-64 md:h-[300px]";
-              
-              return (
-                <motion.div
-                  key={img.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35 }}
-                  className={`relative group rounded-[1.5rem] overflow-hidden shadow-md cursor-pointer ${colSpanClass}`}
-                  onClick={() => openLightbox(idx)}
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center gap-2">
-                      <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40">
-                        <ZoomIn className="w-5 h-5 text-white" />
-                      </div>
-                      <span className="text-white font-bold text-sm drop-shadow">{img.title}</span>
-                      <span className="text-white/70 text-[11px] font-semibold uppercase tracking-widest">{img.category}</span>
+        {/* Day / Night switch */}
+        <div className="flex justify-center mb-10">
+          <div role="tablist" aria-label="Gallery view" className="inline-flex bg-white/70 backdrop-blur rounded-full p-1.5 shadow-md">
+            {VIEWS.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={view === id}
+                onClick={() => { setView(id); setLightboxIndex(null); }}
+                className={`flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-full text-sm sm:text-[15px] font-bold transition-all ${
+                  view === id
+                    ? id === "night" ? "bg-[#0f172a] text-[#F5B50F] shadow" : "bg-[#1e81b0] text-white shadow"
+                    : "text-[#1e293b] hover:bg-white"
+                }`}
+              >
+                <Icon size={18} /> {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Gallery Grid (masonry: keeps portrait and landscape shapes) */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={view}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3 }}
+            className="columns-1 sm:columns-2 lg:columns-3 gap-5"
+          >
+            {filtered.map((img, idx) => (
+              <button
+                type="button"
+                key={img.id}
+                className="relative group block w-full mb-5 break-inside-avoid rounded-[1.5rem] overflow-hidden shadow-md cursor-pointer"
+                onClick={() => openLightbox(idx)}
+                aria-label={`Open ${img.title}`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.title}
+                  width={img.w}
+                  height={img.h}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center gap-2">
+                    <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40">
+                      <ZoomIn className="w-5 h-5 text-white" />
                     </div>
+                    <span className="text-white font-bold text-sm drop-shadow">{img.title}</span>
+                    <span className="text-white/70 text-[11px] font-semibold uppercase tracking-widest">{img.category}</span>
                   </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                </div>
+              </button>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </section>
 
       {/* Lightbox */}
@@ -146,7 +174,7 @@ export default function GalleryPage() {
               className="max-w-4xl w-full max-h-[80vh] flex flex-col items-center gap-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative max-h-[72vh] w-auto h-[600px] aspect-video">
+              <div className={`relative w-full max-h-[72vh] ${filtered[lightboxIndex]?.h > filtered[lightboxIndex]?.w ? "h-[72vh]" : "h-[60vh] md:h-[600px]"}`}>
                 <Image
                   src={filtered[lightboxIndex]?.src || "/images/resort/pool-cottages-hero.webp"}
                   alt={filtered[lightboxIndex]?.title || "Gallery Image"}
@@ -158,7 +186,7 @@ export default function GalleryPage() {
               <div className="text-center">
                 <p className="text-white font-bold text-lg">{filtered[lightboxIndex]?.title}</p>
                 <p className="text-white/50 text-xs font-semibold uppercase tracking-widest mt-1">
-                  {filtered[lightboxIndex]?.category} · {lightboxIndex + 1} / {filtered.length}
+                  {view === "night" ? "Night" : "Day"} · {filtered[lightboxIndex]?.category} · {lightboxIndex + 1} / {filtered.length}
                 </p>
               </div>
             </motion.div>
