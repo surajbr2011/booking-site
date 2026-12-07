@@ -5,6 +5,7 @@ import { BookingWidget } from "@/components/layout/BookingWidget";
 import { TourSection } from "@/components/layout/TourSection";
 import { DestinationsSection } from "@/components/layout/DestinationsSection";
 import { ServicesSection } from "@/components/layout/ServicesSection";
+import { FaqSection } from "@/components/layout/FaqSection";
 import { TestimonialCarousel } from "@/components/layout/TestimonialCarousel";
 import { useRouter } from "next/navigation";
 import { openBooking } from "@/lib/booking-link";
@@ -236,6 +237,8 @@ export default function Home() {
       </section>
 
       <TestimonialCarousel />
+
+      <FaqSection />
 
       <TourSection />
     </>

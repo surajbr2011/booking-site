@@ -1,12 +1,16 @@
+import { JsonLd, breadcrumbJsonLd } from "@/lib/site";
 export const metadata = {
-  title: 'Gallery',
-  description: 'Browse through our gallery to see the beauty of The Exotica Agonda, our rooms, gardens and pool.',
-  openGraph: {
-    title: 'Gallery - The Exotica Agonda',
-    description: 'Visual journey of our beautiful resort located in South Goa.',
-  }
+  title: "Photo Gallery — Day & Night",
+  description: "Day and night photos of The Exotica Agonda: the pool, garden cottages, rooms, restaurant deck and palm gardens near Agonda Beach, Goa.",
+  alternates: { canonical: "/gallery/" },
+  openGraph: { title: "Photo Gallery — Day & Night | The Exotica Agonda", description: "Day and night photos of The Exotica Agonda: the pool, garden cottages, rooms, restaurant deck and palm gardens near Agonda Beach, Goa.", url: "/gallery/" },
 };
 
 export default function GalleryLayout({ children }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([["Home", "/"], ["Gallery", "/gallery/"]])} />
+      {children}
+    </>
+  );
 }
