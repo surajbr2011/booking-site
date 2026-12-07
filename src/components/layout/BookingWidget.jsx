@@ -1,12 +1,11 @@
 "use client";
 
 import { Calendar, Building2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { openBooking } from "@/lib/booking-link";
 import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 export function BookingWidget({ overlap = true }) {
-  const router = useRouter();
   const checkInRef = useRef(null);
   const checkOutRef = useRef(null);
   const [dates, setDates] = useState({
@@ -14,14 +13,7 @@ export function BookingWidget({ overlap = true }) {
     checkOut: ""
   });
 
-  const handleBook = () => {
-    const { checkIn, checkOut } = dates;
-    const query = new URLSearchParams();
-    if (checkIn) query.set("checkIn", checkIn);
-    if (checkOut) query.set("checkOut", checkOut);
-    
-    router.push(`/booking?${query.toString()}`);
-  };
+  const handleBook = () => openBooking({ checkIn: dates.checkIn, checkOut: dates.checkOut });
 
   const handleDateChange = (e) => {
     const { name, value } = e.target;

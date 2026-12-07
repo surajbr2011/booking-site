@@ -7,6 +7,7 @@ import { DestinationsSection } from "@/components/layout/DestinationsSection";
 import { ServicesSection } from "@/components/layout/ServicesSection";
 import { TestimonialCarousel } from "@/components/layout/TestimonialCarousel";
 import { useRouter } from "next/navigation";
+import { openBooking } from "@/lib/booking-link";
 import { rooms } from "@/lib/rooms";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,9 +18,7 @@ export default function Home() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleBook = (roomId) => {
-    router.push(`/booking?roomId=${roomId}`);
-  };
+  const handleBook = () => openBooking();
 
   return (
     <>

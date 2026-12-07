@@ -1,4 +1,5 @@
 "use client";
+import { openBooking } from "@/lib/booking-link";
 
 import { rooms } from "@/lib/rooms";
 import Image from "next/image";
@@ -164,7 +165,7 @@ export default function RoomDetail({ id }) {
 
               <div className="space-y-3">
                 <button
-                  onClick={() => router.push(`/booking?roomId=${room.id}`)}
+                  onClick={() => openBooking()}
                   className="w-full bg-[#1e81b0] hover:bg-[#15648a] text-white py-4 rounded-2xl font-bold shadow-lg transition-all active:scale-[0.98] text-sm"
                 >
                   <span className="inline-flex items-center gap-2"><CalendarCheck size={16} /> Book Now</span>

@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
-import { Menu, X, UserCircle, LogOut, CalendarCheck } from "lucide-react";
-import { useGuestAuth } from "@/lib/guest-auth-context";
+import { Menu, X } from "lucide-react";
+import { BOOKING_ENGINE_URL, openBooking } from "@/lib/booking-link";
 import { motion, AnimatePresence } from "framer-motion";
 
 const NAV = [
@@ -20,11 +20,9 @@ const NAV = [
 
 export function Header() {
   const pathname = (usePathname() || "/").replace(/(.)\/$/, "$1");
-  const { user, logout } = useGuestAuth();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isLightPage = ["/booking", "/login", "/account"].includes(pathname);
+  const isLightPage = pathname === "/booking";
 
   // Header stays fixed at the top; it turns solid once the page is scrolled.
   useEffect(() => {
@@ -37,7 +35,6 @@ export function Header() {
   // Close the mobile menu when the page changes
   useEffect(() => {
     setIsOpen(false);
-    setMenuOpen(false);
   }, [pathname]);
 
   // Stop the page scrolling behind the open mobile menu
@@ -88,31 +85,9 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-4 shrink-0">
-          <div className="relative">
-            {user ? (
-              <button
-                type="button"
-                onClick={() => setMenuOpen((o) => !o)}
-                aria-expanded={menuOpen}
-                className={cn("flex items-center gap-2 text-[14px] font-semibold", darkText ? "text-[#1e293b]" : "text-white drop-shadow-sm")}
-              >
-                <UserCircle size={22} /> <span className="max-w-[110px] truncate">{user.name.split(" ")[0]}</span>
-              </button>
-            ) : (
-              <Link href="/login/" className={cn("flex items-center gap-2 text-[14px] font-semibold hover:text-[#1e81b0]", darkText ? "text-[#1e293b]" : "text-white drop-shadow-sm")}>
-                <UserCircle size={22} /> Sign in
-              </Link>
-            )}
-            {user && menuOpen && (
-              <div className="absolute right-0 mt-3 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 text-sm text-[#1e293b]">
-                <Link href="/account/" className="flex items-center gap-2 px-4 py-2.5 hover:bg-gray-50"><CalendarCheck size={16} /> My bookings</Link>
-                <button type="button" onClick={() => { setMenuOpen(false); logout(); }} className="w-full flex items-center gap-2 px-4 py-2.5 hover:bg-gray-50 text-red-600"><LogOut size={16} /> Sign out</button>
-              </div>
-            )}
-          </div>
-          <Link href="/booking/" className="bg-[#1e81b0] hover:bg-[#15648a] text-white text-[14px] font-bold px-5 py-2.5 rounded-full shadow-md transition-colors">
+          <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener" onClick={(e) => { e.preventDefault(); openBooking(); }} className="bg-[#1e81b0] hover:bg-[#15648a] text-white text-[14px] font-bold px-5 py-2.5 rounded-full shadow-md transition-colors">
             Book Now
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -148,15 +123,9 @@ export function Header() {
                 {item.mobile}
               </Link>
             ))}
-            <Link href={user ? "/account/" : "/login/"} onClick={() => setIsOpen(false)} className="text-2xl hover:text-[#1e81b0]">
-              {user ? "My Bookings" : "Sign In"}
-            </Link>
-            {user && (
-              <button type="button" onClick={() => { setIsOpen(false); logout(); }} className="text-lg text-white/70">Sign out</button>
-            )}
-            <Link href="/booking/" onClick={() => setIsOpen(false)} className="mt-2 bg-[#1e81b0] text-white text-xl font-bold px-10 py-3 rounded-full">
+            <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener" onClick={(e) => { e.preventDefault(); setIsOpen(false); openBooking(); }} className="mt-2 bg-[#1e81b0] text-white text-xl font-bold px-10 py-3 rounded-full">
               Book Now
-            </Link>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { api } from "@/lib/api";
+import { submitForm } from "@/lib/forms";
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -61,15 +61,13 @@ export default function ContactForm() {
     }
     setStatus({ busy: true, ok: false, error: "" });
     try {
-      await api("contact", {
-        body: {
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          subject: roomName ? `Enquiry: ${roomName}` : service === "taxi" ? "Taxi booking request" : service === "water-sports" ? "Water sports request" : "Website enquiry",
-          message: formData.interest || "(No message)",
-          website: formData.website,
-        },
+      await submitForm("contact", {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: roomName ? `Enquiry: ${roomName}` : service === "taxi" ? "Taxi booking request" : service === "water-sports" ? "Water sports request" : "Website enquiry",
+        message: formData.interest || "(No message)",
+        "bot-field": formData.website,
       });
       setStatus({ busy: false, ok: true, error: "" });
       setFormData({ name: "", phone: "", email: "", interest: "", website: "" });

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Instagram, Twitter, Facebook, Youtube, Chrome } from "lucide-react";
 import Image from "next/image";
-import { api } from "@/lib/api";
+import { submitForm } from "@/lib/forms";
 
 export function Footer() {
   const [enquiry, setEnquiry] = useState("");
@@ -16,9 +16,7 @@ export function Footer() {
     if (!enquiry.trim()) return;
     setState({ busy: true, msg: "", ok: false });
     try {
-      await api("contact", {
-        body: { name: email.split("@")[0] || "Website visitor", email, subject: "Footer enquiry", message: enquiry },
-      });
+      await submitForm("enquiry", { email, message: enquiry });
       setEnquiry("");
       setEmail("");
       setState({ busy: false, msg: "Thanks! We'll reply within 24 hours.", ok: true });
