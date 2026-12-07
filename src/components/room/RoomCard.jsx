@@ -1,4 +1,5 @@
 "use client";
+import { openBooking } from "@/lib/booking-link";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -47,7 +48,7 @@ export default function RoomCard({ room, idx = 0 }) {
           <button
             onClick={(e) => {
               e.stopPropagation();
-              router.push(`/booking?roomId=${room.id}`);
+              openBooking();
             }}
             className="flex-1 bg-[#1a6e96] hover:bg-[#155d80] text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors"
           >

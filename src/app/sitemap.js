@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 export default function sitemap() {
   const baseUrl = "https://exoticaagonda.com";
-  const routes = ["", "/about", "/room", ...rooms.map((r) => `/room/${r.id}`), "/gallery", "/attraction", "/contact", "/booking"];
+  const routes = ["", "/about", "/room", ...rooms.map((r) => `/room/${r.id}`), "/gallery", "/attraction", "/contact"];
   return routes.map((route) => ({
     url: `${baseUrl}${route}/`.replace(/\/\/$/, "/"),
     changeFrequency: "monthly",

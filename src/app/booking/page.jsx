@@ -1,20 +1,26 @@
-import { Suspense } from "react";
-import { BookingWizard } from "@/components/booking/BookingWizard";
+"use client";
 
+// Old /booking links now forward to the LetsBook booking engine.
+import { useEffect } from "react";
+import { bookingUrl, BOOKING_ENGINE_URL } from "@/lib/booking-link";
 
-export default function BookingPage() {
+export default function BookingRedirect() {
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    window.location.replace(
+      bookingUrl({
+        checkIn: p.get("checkIn") || p.get("checkin"),
+        checkOut: p.get("checkOut") || p.get("checkout"),
+        adults: p.get("adults"),
+        children: p.get("children"),
+      })
+    );
+  }, []);
   return (
-    <main className="min-h-screen bg-[#A0E0EF] pt-32 pb-20 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-10">
-          <h1 className="text-3xl md:text-4xl font-black text-[#1e293b] mb-4">Book Your Stay</h1>
-          <p className="text-gray-700 font-medium">Complete the steps below to confirm your reservation at The Exotica Agonda.</p>
-        </div>
-        
-        <Suspense fallback={<div className="p-20 text-center font-bold text-gray-400">Loading booking wizard...</div>}>
-          <BookingWizard />
-        </Suspense>
-      </div>
+    <main className="min-h-screen bg-[#A0E0EF] flex items-center justify-center px-6 text-center">
+      <p className="text-[#1e293b] font-semibold">
+        Taking you to our booking page… <a className="text-[#1e81b0] underline" href={BOOKING_ENGINE_URL}>Continue</a>
+      </p>
     </main>
   );
 }

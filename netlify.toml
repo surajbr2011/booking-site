@@ -6,15 +6,6 @@
 [build.environment]
   NODE_VERSION = "20"
 
-[functions]
-  node_bundler = "esbuild"
-  external_node_modules = ["mongodb"]
-
-[dev]
-  command = "npm run dev"
-  targetPort = 3000
-  port = 8888
-
 [[headers]]
   for = "/*"
   [headers.values]

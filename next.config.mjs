@@ -6,7 +6,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 /** @type {import('next').NextConfig} */
 // Static export: `npm run build` writes plain HTML/CSS/JS to ./out, which Netlify publishes.
-// The booking API is a Netlify Function (netlify/functions/api) served at /api/*.
+// Booking: LetsBook (src/lib/booking-link.js). Contact forms: Netlify Forms (public/__forms.html).
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
