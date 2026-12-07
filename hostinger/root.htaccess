@@ -4,7 +4,8 @@ DirectoryIndex index.html index.php
 
 RewriteEngine On
 
-# Force HTTPS (enable SSL in hPanel first)
+# Force HTTPS (enable SSL in hPanel first). Skipped on localhost for local testing.
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
