@@ -4,6 +4,7 @@ import { HeroBanner } from "@/components/layout/HeroBanner";
 import { BookingWidget } from "@/components/layout/BookingWidget";
 import { TourSection } from "@/components/layout/TourSection";
 import { DestinationsSection } from "@/components/layout/DestinationsSection";
+import { ServicesSection } from "@/components/layout/ServicesSection";
 import { TestimonialCarousel } from "@/components/layout/TestimonialCarousel";
 import { useRouter } from "next/navigation";
 import { rooms } from "@/lib/rooms";
@@ -159,6 +160,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Water sports & taxi services */}
+      <ServicesSection />
 
       {/* Destinations You Shouldn't Miss */}
       <DestinationsSection />
