@@ -138,8 +138,13 @@ export function Footer() {
       </div>
       
       {/* Copyright Bar */}
-      <div className="bg-[#2a303c] text-gray-300 text-center py-3 text-[13px] border-t border-[#3a4150]">
-        <p>Copyright © The Exotica Agonda 2026 . All rights reserved.</p>
+      <div className="bg-[#2a303c] text-gray-300 py-3 px-6 text-[13px] border-t border-[#3a4150]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center">
+          <p>Copyright © The Exotica Agonda {new Date().getFullYear()}. All rights reserved.</p>
+          <p>
+            Powered by <span className="font-semibold text-white">Trinix IT Solutions Pvt. Ltd.</span>
+          </p>
+        </div>
       </div>
     </footer>
   );
