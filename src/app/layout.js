@@ -49,7 +49,7 @@ export const metadata = {
   other: { "geo.region": "IN-GA", "geo.placename": "Agonda, Goa" },
 };
 
-export const viewport = { themeColor: "#A0E0EF" };
+export const viewport = { themeColor: "#F8F6F0" };
 
 export default function RootLayout({ children }) {
   return (
@@ -57,7 +57,7 @@ export default function RootLayout({ children }) {
       <head>
         <JsonLd data={hotelJsonLd()} />
       </head>
-      <body className="font-sans antialiased text-gray-900 bg-[#A0E0EF] flex flex-col min-h-screen">
+      <body className="font-sans antialiased text-gray-900 bg-[#F8F6F0] flex flex-col min-h-screen">
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

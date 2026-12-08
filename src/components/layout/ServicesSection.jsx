@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Waves, Car, Phone, Check } from "lucide-react";
+import { PHONE_TEL, whatsappLink } from "@/lib/contact";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-const PHONE = "+918088369946";
+const PHONE = PHONE_TEL;
 
 const SERVICES = [
   {
@@ -10,7 +12,7 @@ const SERVICES = [
     title: "Water Sports",
     tag: "Paid activity",
     intro: "Make the most of the Arabian Sea. We arrange water sports with trusted local operators near Agonda and the nearby beaches.",
-    items: ["Kayaking", "Dolphin-spotting boat trips", "Jet ski & banana boat rides", "Snorkelling trips to nearby islands"],
+    items: ["Surfboard classes", "Kayaking", "Dolphin-spotting boat trips", "Snorkelling trips to nearby islands"],
     note: "Activities depend on the season, sea conditions and operator availability. Charges are paid directly for each activity.",
     cta: "Enquire about water sports",
   },
@@ -28,7 +30,7 @@ const SERVICES = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="py-20 px-6 bg-[#A0E0EF]">
+    <section id="services" className="py-20 px-6 bg-[#F8F6F0]">
       <div className="max-w-[1100px] mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-[32px] md:text-[40px] font-bold text-[#0b5f86] tracking-tight">Activities &amp; Travel</h2>
@@ -54,7 +56,7 @@ export function ServicesSection() {
                 ))}
               </ul>
               <p className="text-[13px] text-[#64748b] leading-relaxed mb-7">{note}</p>
-              <div className="mt-auto flex flex-col sm:flex-row gap-3">
+              <div className="mt-auto flex flex-col sm:flex-row flex-wrap gap-3">
                 <Link
                   href={`/contact/?service=${id}`}
                   className="flex-1 text-center bg-[#1e81b0] hover:bg-[#15648a] text-white font-bold text-[14px] px-5 py-3 rounded-full transition-colors"
@@ -62,10 +64,20 @@ export function ServicesSection() {
                   {cta}
                 </Link>
                 <a
-                  href={`tel:${PHONE}`}
-                  className="flex items-center justify-center gap-2 border-2 border-[#1e81b0] text-[#1e81b0] hover:bg-[#1e81b0]/5 font-bold text-[14px] px-5 py-3 rounded-full transition-colors"
+                  href={whatsappLink(`Hi, I'd like to book ${id === "taxi" ? "a taxi" : "water sports"} through The Exotica Agonda.`)}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`WhatsApp about ${title.toLowerCase()}`}
+                  className="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold text-[14px] px-5 py-3 rounded-full transition-colors"
                 >
-                  <Phone size={16} /> Call us
+                  <WhatsAppIcon size={18} /> WhatsApp
+                </a>
+                <a
+                  href={`tel:${PHONE}`}
+                  aria-label="Call us"
+                  className="flex items-center justify-center gap-2 border-2 border-[#1e81b0] text-[#1e81b0] hover:bg-[#1e81b0]/5 font-bold text-[14px] px-4 py-3 rounded-full transition-colors"
+                >
+                  <Phone size={16} /> <span className="sm:hidden lg:inline">Call</span>
                 </a>
               </div>
             </article>

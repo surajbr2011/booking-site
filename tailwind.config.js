@@ -10,7 +10,7 @@ module.exports = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        site: "#A0E0EF", // site background colour
+        site: "#F8F6F0", // site background colour (pearl white)
       },
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "sans-serif"],

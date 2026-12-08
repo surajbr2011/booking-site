@@ -3,7 +3,7 @@
 // Emails each enquiry to the resort. No database needed.
 
 // ===== Settings =====
-const RESORT_EMAIL = 'info@exoticaagonda.com';   // where enquiries are delivered
+const RESORT_EMAIL = 'theexoticaagonda@gmail.com';   // where enquiries are delivered
 const MAIL_FROM    = 'no-reply@exoticaagonda.com'; // create this mailbox in cPanel → Email Accounts
 const SITE_HOSTS   = ['exoticaagonda.com', 'www.exoticaagonda.com'];
 // ====================

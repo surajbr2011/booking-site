@@ -3,6 +3,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { usePathname } from "next/navigation";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
 export default function ClientLayout({ children }) {
   const pathname = (usePathname() || "/").replace(/(.)\/$/, "$1");
@@ -13,6 +14,7 @@ export default function ClientLayout({ children }) {
       {!isRoomDetail && <Header />}
       <main className="flex-grow">{children}</main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

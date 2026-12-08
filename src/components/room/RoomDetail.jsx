@@ -17,7 +17,7 @@ export default function RoomDetail({ id }) {
 
   if (!room) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 px-6 text-center bg-[#A0E0EF]">
+      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 px-6 text-center bg-[#F8F6F0]">
         <p className="text-xl font-bold text-[#1e293b]">This room is no longer listed.</p>
         <Link href="/room" className="bg-[#1e81b0] text-white px-6 py-3 rounded-full font-bold text-sm">See our rooms</Link>
       </div>
@@ -36,7 +36,7 @@ export default function RoomDetail({ id }) {
   ];
 
   return (
-    <main className="bg-[#A0E0EF] min-h-screen">
+    <main className="bg-[#F8F6F0] min-h-screen">
 
       {/* ── Cinematic Room Hero ── */}
       <div className="relative h-[70vh] min-h-[500px] overflow-hidden">

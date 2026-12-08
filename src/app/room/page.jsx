@@ -8,7 +8,7 @@ import { JsonLd, breadcrumbJsonLd, absolute } from "@/lib/site";
 
 export default function RoomPage() {
   return (
-    <main className="bg-[#A0E0EF] min-h-screen">
+    <main className="bg-[#F8F6F0] min-h-screen">
       <JsonLd data={breadcrumbJsonLd([["Home", "/"], ["Rooms", "/room/"]])} />
       <JsonLd
         data={{

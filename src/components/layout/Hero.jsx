@@ -101,7 +101,7 @@ export function Hero({
 
       {/* Booking widget strip */}
       {showBookingWidget && (
-        <div className="bg-[#A0E0EF] pt-1">
+        <div className="bg-[#F8F6F0] pt-1">
           <BookingWidget />
         </div>
       )}

@@ -4,7 +4,7 @@ import { FAQS, JsonLd, faqJsonLd } from "@/lib/site";
 // Plain HTML answers (always in the page source) so search and AI answer engines can read them.
 export function FaqSection() {
   return (
-    <section id="faq" className="py-20 px-6 bg-[#A0E0EF]" aria-labelledby="faq-title">
+    <section id="faq" className="py-20 px-6 bg-[#F8F6F0]" aria-labelledby="faq-title">
       <JsonLd data={faqJsonLd()} />
       <div className="max-w-[860px] mx-auto">
         <h2 id="faq-title" className="text-[32px] md:text-[40px] font-bold text-[#0b5f86] text-center tracking-tight mb-3">

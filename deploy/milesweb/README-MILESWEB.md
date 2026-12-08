@@ -18,7 +18,7 @@ Bookings go to LetsBook (https://letsbook.me/booking/666272). No database is nee
 ## 3. Contact form email
 1. cPanel → **Email Accounts** → create `no-reply@exoticaagonda.com` (used as the sender).
 2. cPanel → **Email Deliverability** → fix any SPF/DKIM warnings for the domain.
-3. Send a test message from https://exoticaagonda.com/contact/ — it arrives at `info@exoticaagonda.com`.
+3. Send a test message from https://exoticaagonda.com/contact/ — it arrives at `theexoticaagonda@gmail.com`.
    (Change the address at the top of `public_html/contact.php` if needed.)
 
 ## 4. Google & Bing (SEO)

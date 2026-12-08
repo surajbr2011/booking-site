@@ -8,6 +8,7 @@ export const SITE = {
   description:
     "Boutique resort in Agonda, South Goa, a 1-minute walk from Agonda Beach. Garden & pool view cottage rooms, a swimming pool, palm gardens, water sports and taxi services arranged on request.",
   phone: "+91-8088369946",
+  email: "theexoticaagonda@gmail.com",
   address: {
     streetAddress: "Val 101/5, Agonda Beach Road",
     addressLocality: "Agonda",
@@ -39,11 +40,11 @@ export const FAQS = [
   },
   {
     q: "How do I book a room?",
-    a: "Book online on the website using the Book Now button, which opens our secure booking page with live availability and rates. You can also call +91-8088369946.",
+    a: "Book online on the website using the Book Now button, which opens our secure booking page with live availability and rates. You can also call or WhatsApp +91 8088369946, or email theexoticaagonda@gmail.com.",
   },
   {
     q: "Can the resort arrange water sports and taxis?",
-    a: "Yes. The front desk can arrange water sports with local operators (subject to season and sea conditions) and paid taxis for airport and railway station transfers, sightseeing and day trips around Goa.",
+    a: "Yes. The front desk can arrange water sports such as surfboard classes and kayaking with local operators (subject to season and sea conditions) and paid taxis for airport and railway station transfers, sightseeing and day trips around Goa.",
   },
   {
     q: "Which beaches are near The Exotica Agonda?",
@@ -71,10 +72,11 @@ export function hotelJsonLd() {
         description: SITE.description,
         url: `${SITE_URL}/`,
         telephone: SITE.phone,
+        email: SITE.email,
         image: [absolute(SITE.ogImage), absolute("/images/resort/pool-cottages-hero.webp"), absolute("/images/resort/deluxe-room-1.webp")],
         logo: absolute("/images/brand/exotica-logo-gold.png"),
         address: { "@type": "PostalAddress", ...SITE.address },
-        amenityFeature: ["Swimming pool", "Jacuzzi", "Free Wi-Fi", "Air conditioning", "Garden", "Water sports (on request)", "Taxi service (paid)"].map((name) => ({
+        amenityFeature: ["Swimming pool", "Jacuzzi", "Free Wi-Fi", "Air conditioning", "Garden", "Water sports & surfboard classes (on request)", "Taxi service (paid)"].map((name) => ({
           "@type": "LocationFeatureSpecification",
           name,
           value: true,

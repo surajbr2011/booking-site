@@ -67,11 +67,11 @@ export default function Home() {
           },
         ]}
       />
-      <div className="bg-[#A0E0EF] pt-1">
+      <div className="bg-[#F8F6F0] pt-1">
         <BookingWidget overlap={false} />
       </div>
       
-      <div className="bg-[#A0E0EF] pt-1">
+      <div className="bg-[#F8F6F0] pt-1">
 
         {/* Discover Our Rooms Section */}
         <section className="pb-24 px-6 pt-2">
@@ -136,7 +136,7 @@ export default function Home() {
       </div>
 
       {/* The Exotica Agonda Description */}
-      <section className="py-20 px-6 bg-[#A0E0EF] overflow-hidden">
+      <section className="py-20 px-6 bg-[#F8F6F0] overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="rounded-[40px] overflow-hidden shadow-lg border-4 border-[#1e81b0] w-[90%] mx-auto lg:w-full relative drop-shadow-sm aspect-[4/3]">
             <Image 
@@ -168,7 +168,7 @@ export default function Home() {
       <DestinationsSection />
 
       {/* Read Before You Book */}
-      <section className="py-24 px-6 bg-[#A0E0EF]">
+      <section className="py-24 px-6 bg-[#F8F6F0]">
         <h2 className="text-[32px] md:text-[40px] font-bold text-[#0b5f86] text-center mb-16 tracking-tight">Read Before You Book</h2>
         
         <div className="max-w-[1000px] mx-auto flex flex-col gap-24">

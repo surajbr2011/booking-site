@@ -17,7 +17,7 @@ export default function BookingRedirect() {
     );
   }, []);
   return (
-    <main className="min-h-screen bg-[#A0E0EF] flex items-center justify-center px-6 text-center">
+    <main className="min-h-screen bg-[#F8F6F0] flex items-center justify-center px-6 text-center">
       <p className="text-[#1e293b] font-semibold">
         Taking you to our booking page… <a className="text-[#1e81b0] underline" href={BOOKING_ENGINE_URL}>Continue</a>
       </p>
