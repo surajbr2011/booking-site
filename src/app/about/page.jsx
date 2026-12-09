@@ -11,7 +11,7 @@ export default function AboutPage() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <main className="bg-[#A0E0EF]">
+    <main className="bg-[#F8F6F0]">
       <Hero 
         title="About Us" 
         backgroundImage="/images/resort/pool-garden-2.webp" 
@@ -114,7 +114,7 @@ export default function AboutPage() {
       </section>
 
       {/* Location & Maps */}
-      <section className="py-24 px-6 bg-[#A0E0EF]">
+      <section className="py-24 px-6 bg-[#F8F6F0]">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="flex flex-col gap-10">
@@ -130,11 +130,11 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-center gap-4 p-6 bg-[#f4f7f9] rounded-3xl border border-gray-100">
                   <Phone className="text-[#1e81b0]" />
-                  <span className="font-bold text-gray-700">+91 98765 43210</span>
+                  <a href="tel:+918088369946" className="font-bold text-gray-700 hover:text-[#1e81b0]">+91 8088369946</a>
                 </div>
                 <div className="flex items-center gap-4 p-6 bg-[#f4f7f9] rounded-3xl border border-gray-100">
                   <Mail className="text-[#1e81b0]" />
-                  <span className="font-bold text-gray-700">info@exoticaagonda.com</span>
+                  <a href="mailto:theexoticaagonda@gmail.com" className="font-bold text-gray-700 hover:text-[#1e81b0] break-all">theexoticaagonda@gmail.com</a>
                 </div>
               </div>
             </div>

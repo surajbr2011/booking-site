@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Instagram, Twitter, Facebook, Youtube, Chrome } from "lucide-react";
 import Image from "next/image";
 import { submitForm } from "@/lib/forms";
+import { PHONE_DISPLAY, PHONE_TEL, EMAIL, whatsappLink } from "@/lib/contact";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 export function Footer() {
   const [enquiry, setEnquiry] = useState("");
@@ -27,7 +29,7 @@ export function Footer() {
 
 
   return (
-    <footer className="bg-[#A0E0EF]">
+    <footer className="bg-[#F8F6F0]">
 
       <div className="max-w-[1400px] mx-auto px-6 py-20 flex flex-col lg:flex-row gap-12 lg:gap-8 justify-between">
         
@@ -47,8 +49,19 @@ export function Footer() {
             Goa 403702.
           </p>
           <p className="text-[15px] text-[#4a5568]">
-            Phone: +91-8088369946
+            Phone: <a href={`tel:${PHONE_TEL}`} className="hover:text-[#1e81b0]">{PHONE_DISPLAY}</a>
           </p>
+          <p className="text-[15px] text-[#4a5568] break-all">
+            Email: <a href={`mailto:${EMAIL}`} className="hover:text-[#1e81b0]">{EMAIL}</a>
+          </p>
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener"
+            className="mt-2 self-start inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white text-[14px] font-bold px-4 py-2 rounded-full transition-colors"
+          >
+            <WhatsAppIcon size={18} /> WhatsApp Enquiry
+          </a>
           
           <div className="mt-4">
             <h5 className="font-bold text-[15px] mb-3 text-[#2a303c]">Follow us on social media</h5>
@@ -138,8 +151,13 @@ export function Footer() {
       </div>
       
       {/* Copyright Bar */}
-      <div className="bg-[#2a303c] text-gray-300 text-center py-3 text-[13px] border-t border-[#3a4150]">
-        <p>Copyright © The Exotica Agonda 2026 . All rights reserved.</p>
+      <div className="bg-[#2a303c] text-gray-300 pt-3 pb-20 sm:pb-3 px-6 sm:pr-[260px] text-[13px] border-t border-[#3a4150]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center">
+          <p>Copyright © The Exotica Agonda {new Date().getFullYear()}. All rights reserved.</p>
+          <p>
+            Powered by <span className="font-semibold text-white">Trinix IT Solutions Pvt. Ltd.</span>
+          </p>
+        </div>
       </div>
     </footer>
   );

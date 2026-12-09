@@ -5,7 +5,7 @@ import { rooms } from "@/lib/rooms";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import RoomGallery from "@/components/room/RoomGallery";
-import { Wifi, Users, Coffee, Wind, Waves, ArrowLeft, Star, CalendarCheck } from "lucide-react";
+import { Wifi, Users, Coffee, Wind, Waves, ArrowLeft, CalendarCheck } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -17,7 +17,7 @@ export default function RoomDetail({ id }) {
 
   if (!room) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 px-6 text-center bg-[#A0E0EF]">
+      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 px-6 text-center bg-[#F8F6F0]">
         <p className="text-xl font-bold text-[#1e293b]">This room is no longer listed.</p>
         <Link href="/room" className="bg-[#1e81b0] text-white px-6 py-3 rounded-full font-bold text-sm">See our rooms</Link>
       </div>
@@ -36,7 +36,7 @@ export default function RoomDetail({ id }) {
   ];
 
   return (
-    <main className="bg-[#A0E0EF] min-h-screen">
+    <main className="bg-[#F8F6F0] min-h-screen">
 
       {/* ── Cinematic Room Hero ── */}
       <div className="relative h-[70vh] min-h-[500px] overflow-hidden">
@@ -77,11 +77,6 @@ export default function RoomDetail({ id }) {
               <span className="text-white/60 text-[11px] font-bold uppercase tracking-widest">
                 {room.category}
               </span>
-              <div className="flex items-center gap-1 ml-auto">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={13} className="fill-amber-400 text-amber-400" />
-                ))}
-              </div>
             </div>
             <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight drop-shadow-lg">
               {room.title}
@@ -143,16 +138,6 @@ export default function RoomDetail({ id }) {
               <p className="text-[15px] text-gray-600 leading-relaxed mb-4">
                 Pick your dates to see the price and book instantly with secure online payment.
               </p>
-
-              {/* Rating */}
-              <div className="flex items-center gap-2 mb-8 pb-8 border-b border-gray-100">
-                <div className="flex items-center gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <span className="text-xs text-gray-400 font-medium">4.9 · 48 reviews</span>
-              </div>
 
               {/* Quick info tags */}
               <div className="flex flex-wrap gap-2 mb-8">

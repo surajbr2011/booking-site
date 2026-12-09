@@ -1,12 +1,16 @@
+import { JsonLd, breadcrumbJsonLd } from "@/lib/site";
 export const metadata = {
-  title: 'Local Attractions',
-  description: 'Discover places to visit around Agonda Beach and South Goa during your stay at The Exotica Agonda.',
-  openGraph: {
-    title: 'Attractions near Exotica Agonda',
-    description: 'Explore what South Goa has to offer right at our doorstep.',
-  }
+  title: "Things to Do near Agonda",
+  description: "Places to visit near The Exotica Agonda: Agonda, Palolem, Butterfly and Cola beaches, plus water sports and taxi trips around South Goa.",
+  alternates: { canonical: "/attraction/" },
+  openGraph: { title: "Things to Do near Agonda | The Exotica Agonda", description: "Places to visit near The Exotica Agonda: Agonda, Palolem, Butterfly and Cola beaches, plus water sports and taxi trips around South Goa.", url: "/attraction/" },
 };
 
 export default function AttractionLayout({ children }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([["Home", "/"], ["Attractions", "/attraction/"]])} />
+      {children}
+    </>
+  );
 }

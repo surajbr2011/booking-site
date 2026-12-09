@@ -11,66 +11,53 @@ import "@fontsource/poppins/700.css";
 import "@fontsource/poppins/800.css";
 import "@fontsource/poppins/900.css";
 import ClientLayout from "@/components/layout/ClientLayout";
+import { SITE, SITE_URL, hotelJsonLd, JsonLd } from "@/lib/site";
 import "./globals.css";
 
 // Fonts are self-hosted (no Google Fonts call). Headings: Playfair Display. Body: Poppins.
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Exotica Agonda | Luxury Resort in Goa",
-    template: "%s | Exotica Agonda"
+    default: "The Exotica Agonda | Boutique Resort near Agonda Beach, South Goa",
+    template: "%s | The Exotica Agonda",
   },
-  description: "Experience the ultimate beach luxury at Exotica Agonda. Garden and pool view rooms, a short walk from Agonda Beach.",
-  keywords: ["Agonda Beach", "Goa Hotel", "Luxury Resort Goa", "Beach Resort Agonda", "Exotica Agonda"],
-  authors: [{ name: "Exotica Agonda" }],
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: [
+    "Exotica Agonda", "The Exotica Agonda", "Agonda resort", "resort in Agonda", "Agonda Beach hotel",
+    "South Goa resort", "Canacona hotel", "Goa resort with pool", "pool view room Goa", "cottages in Agonda",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Exotica Agonda - Luxury Beach Resort",
-    description: "Relax in luxury at the finest beach resort in Agonda, Goa.",
-    url: "https://exoticaagonda.com",
-    siteName: "Exotica Agonda",
-    locale: "en_US",
     type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: SITE.name,
+    title: "The Exotica Agonda — Boutique Resort near Agonda Beach, South Goa",
+    description: SITE.description,
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Pool and garden cottages at The Exotica Agonda" }],
   },
-  robots: {
-    index: true,
-    follow: true,
+  twitter: {
+    card: "summary_large_image",
+    title: "The Exotica Agonda — Boutique Resort near Agonda Beach",
+    description: SITE.description,
+    images: [SITE.ogImage],
   },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  formatDetection: { telephone: true },
+  other: { "geo.region": "IN-GA", "geo.placename": "Agonda, Goa" },
 };
 
-export default function RootLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Hotel",
-    "name": "The Exotica Agonda",
-    "image": "https://exoticaagonda.com/hero-bg.jpg",
-    "description": "Experience the ultimate beach luxury at Exotica Agonda. Exclusive cottages and fine dining near Agonda Beach, Goa.",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Agonda Beach Road",
-      "addressLocality": "Agonda",
-      "addressRegion": "Goa",
-      "postalCode": "403702",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 15.045,
-      "longitude": 73.988
-    },
-    "url": "https://exoticaagonda.com",
-    "telephone": "+91-XXXXXXXXXX",
-    "priceRange": "₹₹₹"
-  };
+export const viewport = { themeColor: "#F8F6F0" };
 
+export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-IN" className="scroll-smooth">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={hotelJsonLd()} />
       </head>
-      <body className="font-sans antialiased text-gray-900 bg-[#A0E0EF] flex flex-col min-h-screen">
+      <body className="font-sans antialiased text-gray-900 bg-[#F8F6F0] flex flex-col min-h-screen">
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

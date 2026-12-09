@@ -72,7 +72,7 @@ export function DestinationsSection() {
     "w-11 h-11 rounded-full flex items-center justify-center bg-white/80 text-[#1e293b] hover:bg-[#1f73b7] hover:text-white transition-colors shadow-md";
 
   return (
-    <section className="py-24 bg-[#A0E0EF] overflow-hidden" aria-roledescription="carousel" aria-label="Destinations near the resort">
+    <section className="py-24 bg-[#F8F6F0] overflow-hidden" aria-roledescription="carousel" aria-label="Destinations near the resort">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-8 items-center lg:items-stretch">
           {/* Left Content */}

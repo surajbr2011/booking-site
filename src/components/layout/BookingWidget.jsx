@@ -81,7 +81,7 @@ export function BookingWidget({ overlap = true }) {
 
             {/* Check In Side */}
             <label className="flex-1 flex flex-col relative w-1/2 cursor-pointer">
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-[#A0E0EF]" />
+              <div className="absolute inset-x-0 top-0 h-1/2 bg-[#F8F6F0]" />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-white" />
               <div className="relative z-10 flex flex-col h-full pl-[30px] lg:pl-[44px] justify-center">
                 <div className="h-1/2 flex items-end pb-[4px]">
@@ -107,7 +107,7 @@ export function BookingWidget({ overlap = true }) {
 
             {/* Check Out Side */}
             <label className="flex-1 flex flex-col relative w-1/2 cursor-pointer border-l border-gray-100">
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-[#A0E0EF]" />
+              <div className="absolute inset-x-0 top-0 h-1/2 bg-[#F8F6F0]" />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-white" />
               <div className="relative z-10 flex flex-col h-full pl-[46px] lg:pl-[64px] justify-center">
                 <div className="h-1/2 flex items-end pb-[4px]">

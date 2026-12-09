@@ -42,7 +42,7 @@ export function TestimonialCarousel() {
 
   return (
     <section
-      className="py-24 px-6 bg-[#A0E0EF] overflow-hidden relative"
+      className="py-24 px-6 bg-[#F8F6F0] overflow-hidden relative"
       aria-roledescription="carousel"
       aria-label="Guest reviews"
       onMouseEnter={() => setPaused(true)}

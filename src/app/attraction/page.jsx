@@ -32,7 +32,7 @@ const attractions = [
   },
   { 
     name: "Cabo de Rama Fort", 
-    img: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&q=80", 
+    img: "/assets/cabo-de-rama-fort.webp", 
     desc: "Ancient ruins steeped in mythology, offering panoramic views of the coast. A must-visit for history buffs and photographers.",
     distance: "30 min drive",
     tags: ["History", "Views", "Heritage"]
@@ -57,7 +57,7 @@ export default function AttractionPage() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   return (
-    <main className="bg-[#A0E0EF]">
+    <main className="bg-[#F8F6F0]">
       <Hero 
         title="Attractions" 
         backgroundImage="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&q=80"

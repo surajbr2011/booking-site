@@ -10,7 +10,7 @@ export default function ErrorBoundary({ error, reset }) {
   }, [error]);
 
   return (
-    <div className="min-h-screen pt-32 pb-24 px-6 flex flex-col items-center justify-center bg-[#A0E0EF]">
+    <div className="min-h-screen pt-32 pb-24 px-6 flex flex-col items-center justify-center bg-[#F8F6F0]">
       <div className="bg-white p-10 rounded-[40px] shadow-2xl max-w-md w-full text-center border border-gray-100">
         <div className="w-20 h-20 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
           <AlertCircle size={40} />
