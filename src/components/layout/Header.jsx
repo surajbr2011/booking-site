@@ -22,7 +22,7 @@ export function Header() {
   const pathname = (usePathname() || "/").replace(/(.)\/$/, "$1");
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isLightPage = pathname === "/booking";
+  const isLightPage = ["/booking", "/attraction"].includes(pathname);
 
   // Header stays fixed at the top; it turns solid once the page is scrolled.
   useEffect(() => {

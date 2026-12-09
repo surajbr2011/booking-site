@@ -1,6 +1,5 @@
 "use client";
 
-import { Hero } from "@/components/layout/Hero";
 import dynamic from "next/dynamic";
 const TourSection = dynamic(() => import("@/components/layout/TourSection").then(mod => mod.TourSection));
 import { motion, AnimatePresence } from "framer-motion";
@@ -11,7 +10,7 @@ import { MapPin, ArrowRight, ExternalLink, Camera } from "lucide-react";
 const attractions = [
   { 
     name: "Agonda Beach", 
-    img: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&q=80", 
+    img: "/assets/agonda-beach-sunset.webp", 
     desc: "A quiet, spectacular beach ideal for relaxation, turtle nesting, and long sunset walks. Known as one of the most beautiful beaches in Asia.",
     distance: "1 min walk",
     tags: ["Nature", "Beach", "Peaceful"]
@@ -58,11 +57,19 @@ export default function AttractionPage() {
 
   return (
     <main className="bg-[#F8F6F0]">
-      <Hero 
-        title="Attractions" 
-        backgroundImage="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&q=80"
-        showBookingWidget={false}
-      />
+      {/* Banner (title is part of the image; h1 kept for search engines and screen readers) */}
+      <section className="relative pt-[76px] md:pt-[88px] bg-[#F8F6F0]">
+        <h1 className="sr-only">Nearby Attractions — Explore the Best of South Goa</h1>
+        <Image
+          src="/assets/nearby-attractions-banner.webp"
+          alt="Nearby attractions in South Goa: Agonda Beach, Cabo de Rama Fort, Butterfly Beach, Cola Beach, Palolem Beach and a waterfall"
+          width={1774}
+          height={887}
+          priority
+          sizes="100vw"
+          className="w-full h-auto"
+        />
+      </section>
 
       <section className="py-24 px-6 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">

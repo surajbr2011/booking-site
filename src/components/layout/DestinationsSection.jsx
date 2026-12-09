@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const DESTINATIONS = [
-  { name: "Agonda Beach", img: "/assets/Agonda Beach.png", textColor: "text-black" },
+  { name: "Agonda Beach", img: "/assets/agonda-beach-sunset.webp", textColor: "text-white" },
   { name: "Palolem Beach", img: "/assets/Palelom Beach.png", textColor: "text-white" },
   { name: "Butterfly Beach", img: "/assets/Butterfly Beach.png", textColor: "text-white" },
   // To add a place: put a photo in public/assets and add a line here.
