@@ -11,19 +11,19 @@ Bookings go to LetsBook (https://letsbook.me/booking/666272). No database is nee
 4. File Manager → Settings → **Show hidden files**, and check `.htaccess` is in `public_html`.
 
 ## 2. Domain & SSL
-1. cPanel → **SSL/TLS Status** → run AutoSSL for `exoticaagonda.com` and `www.exoticaagonda.com`.
-2. Open https://exoticaagonda.com — `http://` and `www.` redirect to it automatically.
+1. cPanel → **SSL/TLS Status** → run AutoSSL for `theexoticaagonda.in` and `www.theexoticaagonda.in`.
+2. Open https://theexoticaagonda.in — `http://` and `www.` redirect to it automatically.
    (Using a different domain? Edit the domain in `.htaccess`, `contact.php`, and `src/lib/site.jsx`, then rebuild.)
 
 ## 3. Contact form email
-1. cPanel → **Email Accounts** → create `no-reply@exoticaagonda.com` (used as the sender).
+1. cPanel → **Email Accounts** → create `info@theexoticaagonda.in` (enquiries are sent from and delivered to this mailbox).
 2. cPanel → **Email Deliverability** → fix any SPF/DKIM warnings for the domain.
-3. Send a test message from https://exoticaagonda.com/contact/ — it arrives at `theexoticaagonda@gmail.com`.
+3. Send a test message from https://theexoticaagonda.in/contact/ — it arrives at `info@theexoticaagonda.in`.
    (Change the address at the top of `public_html/contact.php` if needed.)
 
 ## 4. Google & Bing (SEO)
-1. **Google Search Console** → add property `https://exoticaagonda.com` → verify (DNS or HTML file).
-   Submit `https://exoticaagonda.com/sitemap.xml`.
+1. **Google Search Console** → add property `https://theexoticaagonda.in` → verify (DNS or HTML file).
+   Submit `https://theexoticaagonda.in/sitemap.xml`.
 2. **Bing Webmaster Tools** → import from Google Search Console (Bing also feeds ChatGPT search and Copilot).
 3. **Google Business Profile** → claim/verify "The Exotica Agonda" with the same name, address and phone
    as the website: Val 101/5, Agonda Beach Road, Agonda, Goa 403702 · +91-8088369946. Add photos and the

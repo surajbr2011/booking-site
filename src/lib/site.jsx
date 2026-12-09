@@ -1,6 +1,6 @@
 // Single source for business facts used in SEO metadata and structured data.
 // Change SITE_URL if the live domain is different.
-export const SITE_URL = "https://exoticaagonda.com";
+export const SITE_URL = "https://theexoticaagonda.in";
 
 export const SITE = {
   name: "The Exotica Agonda",
@@ -8,7 +8,7 @@ export const SITE = {
   description:
     "Boutique resort in Agonda, South Goa, a 1-minute walk from Agonda Beach. Garden & pool view cottage rooms, a swimming pool, palm gardens, water sports and taxi services arranged on request.",
   phone: "+91-8088369946",
-  email: "theexoticaagonda@gmail.com",
+  email: "info@theexoticaagonda.in",
   address: {
     streetAddress: "Val 101/5, Agonda Beach Road",
     addressLocality: "Agonda",
@@ -40,7 +40,7 @@ export const FAQS = [
   },
   {
     q: "How do I book a room?",
-    a: "Book online on the website using the Book Now button, which opens our secure booking page with live availability and rates. You can also call or WhatsApp +91 8088369946, or email theexoticaagonda@gmail.com.",
+    a: "Book online on the website using the Book Now button, which opens our secure booking page with live availability and rates. You can also call or WhatsApp +91 8088369946, or email info@theexoticaagonda.in.",
   },
   {
     q: "Can the resort arrange water sports and taxis?",

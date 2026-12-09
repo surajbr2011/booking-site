@@ -3,9 +3,9 @@
 // Emails each enquiry to the resort. No database needed.
 
 // ===== Settings =====
-const RESORT_EMAIL = 'theexoticaagonda@gmail.com';   // where enquiries are delivered
-const MAIL_FROM    = 'no-reply@exoticaagonda.com'; // create this mailbox in cPanel → Email Accounts
-const SITE_HOSTS   = ['exoticaagonda.com', 'www.exoticaagonda.com'];
+const RESORT_EMAIL = 'info@theexoticaagonda.in';   // where enquiries are delivered
+const MAIL_FROM    = 'info@theexoticaagonda.in'; // sender address (mailbox in cPanel → Email Accounts)
+const SITE_HOSTS   = ['theexoticaagonda.in', 'www.theexoticaagonda.in'];
 // ====================
 
 date_default_timezone_set('Asia/Kolkata');
@@ -51,7 +51,7 @@ if ($phone !== '' && !preg_match('/^\+?[0-9 ()\-.]{7,20}$/', $phone)) out(400, [
 
 $clean = fn($s) => str_replace(["\n", "\r"], ' ', $s);
 $title = $subject !== '' ? $subject : "Website enquiry" . ($name !== '' ? " from $name" : '');
-$body = "$form — exoticaagonda.com\n\n"
+$body = "$form — theexoticaagonda.in\n\n"
       . "Name:    " . ($name ?: '-') . "\n"
       . "Email:   $email\n"
       . "Phone:   " . ($phone ?: '-') . "\n"

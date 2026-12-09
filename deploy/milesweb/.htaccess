@@ -9,7 +9,7 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
-RewriteRule ^ https://exoticaagonda.com%{REQUEST_URI} [L,R=301]
+RewriteRule ^ https://theexoticaagonda.in%{REQUEST_URI} [L,R=301]
 
 # 2) Pretty URLs: /about -> /about/ (pages are folders with index.html)
 RewriteCond %{REQUEST_FILENAME} !-f

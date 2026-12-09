@@ -134,7 +134,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-center gap-4 p-6 bg-[#f4f7f9] rounded-3xl border border-gray-100">
                   <Mail className="text-[#1e81b0]" />
-                  <a href="mailto:theexoticaagonda@gmail.com" className="font-bold text-gray-700 hover:text-[#1e81b0] break-all">theexoticaagonda@gmail.com</a>
+                  <a href="mailto:info@theexoticaagonda.in" className="font-bold text-gray-700 hover:text-[#1e81b0] break-all">info@theexoticaagonda.in</a>
                 </div>
               </div>
             </div>
